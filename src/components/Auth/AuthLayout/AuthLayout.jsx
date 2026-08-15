@@ -1,0 +1,54 @@
+import { BookOpen } from "lucide-react";
+import { Outlet } from "react-router-dom";
+
+import memoryImage from "../../../assets/memory.jpg";
+
+import "./AuthLayout.css";
+
+function AuthLayout() {
+  return (
+    <main className="loginPage">
+
+      <section className="loginImageSide">
+
+        <img
+          className="loginBackgroundImage"
+          src={memoryImage}
+          alt=""
+        />
+
+        <span className="imageOverlay"></span>
+
+        <header className="brand">
+
+          <span className="brandIcon">
+            <BookOpen size={25} />
+          </span>
+
+          <h1>Basma</h1>
+
+        </header>
+
+        <article className="quote">
+
+          <h2>
+            Every moment leaves an
+            <br />
+            impact, and every
+            <br />
+            picture tells a story.
+          </h2>
+
+        </article>
+
+      </section>
+
+      <section className="loginFormSide">
+        <Outlet />
+      </section>
+
+    </main>
+  );
+}
+
+export default AuthLayout;

@@ -1,0 +1,344 @@
+.signUpPage {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 25px;
+
+  background: #f5f0e6;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+.signUpContainer {
+  width: 100%;
+  max-width: 576px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.signUpHeader {
+  margin-bottom: 42px;
+}
+
+.signUpHeader h1 {
+  margin: 0 0 10px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 38px;
+  line-height: 1.2;
+
+  color: #24170d;
+}
+
+.signUpHeader p {
+  margin: 0;
+
+  color: #725f4b;
+
+  font-size: 21px;
+}
+
+
+/* =========================
+   TABS
+========================= */
+
+.authTabs {
+  width: 100%;
+  height: 68px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  margin-bottom: 52px;
+
+  padding: 5px;
+
+  border-radius: 18px;
+
+  background: #ebe6dc;
+}
+
+.authTabs button {
+  border: none;
+
+  border-radius: 13px;
+
+  background: transparent;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.activeTab {
+  background: #ffffff !important;
+
+  color: #17110d;
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.inactiveTab {
+  color: #755e48;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+fieldset {
+  border: none;
+
+  padding: 0;
+
+  margin: 0;
+}
+
+.formGroup {
+  margin-bottom: 32px;
+}
+
+.formGroup label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #18120e;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  letter-spacing: 0.3px;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.inputWrapper {
+  height: 63px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 20px;
+
+  border: 1px solid #ddd6ca;
+
+  border-radius: 17px;
+
+  background: #fbf9f5;
+
+  color: #806b54;
+
+  transition: 0.2s;
+}
+
+.inputWrapper:focus-within {
+  border-color: #ae5638;
+
+  box-shadow:
+    0 0 0 3px rgba(174, 86, 56, 0.1);
+}
+
+.inputWrapper input {
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #2a2018;
+
+  font-size: 19px;
+}
+
+.inputWrapper input::placeholder {
+  color: #806b54;
+}
+
+
+/* =========================
+   SHOW PASSWORD
+========================= */
+
+.showPassword {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #806b54;
+
+  cursor: pointer;
+}
+
+
+/* =========================
+   CREATE ACCOUNT BUTTON
+========================= */
+
+.createAccountButton {
+  width: 100%;
+  height: 66px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: -7px;
+
+  border: none;
+
+  border-radius: 17px;
+
+  background: #b15838;
+
+  color: white;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 8px rgba(90, 40, 20, 0.18);
+
+  transition: 0.2s;
+}
+
+.createAccountButton:hover {
+  background: #9f4d30;
+
+  transform: translateY(-1px);
+}
+
+.createAccountButton:active {
+  transform: translateY(0);
+}
+
+
+/* =========================
+   LOGIN TEXT
+========================= */
+
+.loginText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-top: 48px;
+
+  color: #765f4a;
+
+  font-size: 17px;
+}
+
+.loginText button {
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ae5638;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.srOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .signUpPage {
+    padding: 30px 18px;
+  }
+
+  .signUpHeader {
+    margin-bottom: 30px;
+  }
+
+  .signUpHeader h1 {
+    font-size: 32px;
+  }
+
+  .signUpHeader p {
+    font-size: 18px;
+  }
+
+  .authTabs {
+    margin-bottom: 40px;
+  }
+
+  .authTabs button {
+    font-size: 17px;
+  }
+
+  .inputWrapper {
+    height: 58px;
+  }
+
+  .createAccountButton {
+    height: 60px;
+  }
+
+  .loginText {
+    margin-top: 35px;
+  }
+}
