@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Discover Page Styles
+   ========================================================================== */
+/* Container Layout */
+.discover { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+  width: 100%; 
+  box-sizing: border-box;
+}
+/* Search Bar Component */
+.searchBar {
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+  background: #f4efe7; 
+  border: 1px solid #e0d7cb;
+  border-radius: 14px; 
+  padding: 14px 16px; 
+  color: #6b6258;
+}
+.searchBar input {
+  border: none; 
+  outline: none; 
+  background: transparent;
+  width: 100%; 
+  font-size: 16px; 
+  color: #3f3a34;
+}
+/* Category Filter Chips */
+.chips { 
+  display: flex; 
+  gap: 10px; 
+  flex-wrap: wrap; 
+}
+.chip {
+  padding: 10px 18px; 
+  border-radius: 999px;
+  border: 1px solid #e0d7cb; 
+  background: #f4efe7;
+  color: #5c5347; 
+  cursor: pointer; 
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+/* Active Filter State */
+.chip.active { 
+  background: #a8502c; 
+  border-color: #a8502c; 
+  color: #fff; 
+  box-shadow: 0 4px 10px rgba(168, 80, 44, 0.2);
+}
+/* Section Header */
+.sectionHead { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: baseline; 
+}
+.sectionHead h2 { 
+  font-size: 24px; 
+  color: #3f3a34; 
+}
+.sectionHead span { 
+  color: #8a8075; 
+  font-size: 14px; 
+}
+/* Responsive Grid Layout */
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); /*Two memory cards per row*/
+  gap: 24px; 
+  width: 100%;
+}

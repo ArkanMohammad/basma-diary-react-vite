@@ -1,0 +1,142 @@
+/* Layout Container */
+.mainLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; 
+  height: 100dvh; 
+  background-color: #faf8f5;
+  overflow: hidden; /* Prevents global page scroll; scrolling is handled by appMain */
+}
+
+/* Header Section */
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #efe9e2;
+  border-bottom: 1px solid #e0d7cb;
+  flex-shrink: 0;
+}
+
+.logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  color: inherit; 
+  text-decoration: none; 
+  font-size: 20px; 
+}
+
+.logoBox { 
+  display: grid; 
+  place-items: center; 
+  width: 38px; 
+  height: 38px; 
+  border-radius: 10px; 
+  background: #a8502c; 
+  color: #fff; 
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid #d4a574;
+  border-radius: 8px;
+  color: #8b5a3c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logoutButton:hover {
+  background-color: #a8502c;
+  border-color: #a8502c;
+  color: white;
+}
+
+/* Main Content Area (Scrollable) */
+.appMain { 
+  flex: 1; 
+  overflow-y: auto; /* Enables vertical scrolling */
+  width: 100%;
+  max-width: 1200px; 
+  margin-inline: auto; 
+  padding: 24px 16px 120px 16px; /* Extra bottom padding so nav doesn't cover content */
+}
+
+/* Bottom Navigation Bar */
+.bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  align-items: center; /* Center items vertically */
+  height: 68px;
+  background: #f6f1e9;
+  border-top: 1px solid #e0d7cb;
+  flex-shrink: 0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+  padding: 0 8px;
+}
+
+.navItem { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center;
+  gap: 4px; 
+  color: #8a8075; 
+  text-decoration: none; 
+  font-size: 13px; 
+  font-weight: 600;
+  padding: 6px 0;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+/* Active Navigation Item */
+.navItem.active {
+  color: #a8502c;
+  font-weight: 700;
+  background-color: rgba(168, 80, 44, 0.12);
+}
+
+.navItem.active svg {
+  stroke-width: 2.5px; 
+  filter: drop-shadow(0 2px 4px rgba(168, 80, 44, 0.3));
+}
+
+/* Central Action Button */
+.addButton {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px; 
+  background: #a8502c;
+  color: #fff;
+  border: 2px solid white;
+  box-shadow: 0 4px 12px rgba(168, 80, 44, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  z-index: 60;
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+.addButton:active {
+  transform: scale(0.92);
+  background: #8f4425;
+}

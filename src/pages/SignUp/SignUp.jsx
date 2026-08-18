@@ -5,48 +5,43 @@ import AuthTabs from "../../components/Auth/AuthTabs/AuthTabs";
 import AuthFooter from "../../components/Auth/AuthFooter/AuthFooter";
 import InputField from "../../components/common/InputField/InputField";
 import PasswordField from "../../components/Auth/PasswordField/PasswordField";
-
 import "./SignUp.css";
 
+/* Sign Up Component */
 function SignUp() {
+  /* Form State */
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     password: "",
   });
 
+  /* Handle Form Inputs Change */
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     setFormData({
       ...formData,
       [name]: value,
     });
   };
 
+  /* Handle Form Submission */
   const handleSubmit = (e) => {
     e.preventDefault();
-
     console.log("Sign Up Data:", formData);
   };
 
   return (
     <article className="loginContainer">
-
+      {/* Header Section */}
       <header className="heading">
-        <h2>Create your account.</h2>           
+        <h2>Create your account.</h2>
       </header>
-
+      {/* Authentication Tabs */}
       <AuthTabs active="signup" />
-
+      {/* Sign Up Form */}
       <form onSubmit={handleSubmit}>
-
         <fieldset>
-
-          <legend className="srOnly">
-            Create Account
-          </legend>
-
           <InputField
             id="fullName"
             label="FULL NAME"
@@ -74,21 +69,15 @@ function SignUp() {
             onChange={handleChange}
           />
 
-          <button
-            type="submit"
-            className="createAccountButton"
-          >
+          <button type="submit" className="createAccountButton">
             <span>Create Account</span>
-
             <ArrowRight size={21} />
           </button>
-
         </fieldset>
-
       </form>
 
+      {/* Footer Links */}
       <AuthFooter type="signup" />
-
     </article>
   );
 }

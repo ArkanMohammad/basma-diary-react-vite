@@ -1,338 +1,188 @@
-
-/* =========================
-   RIGHT SIDE
-========================= */
-
+/* ==========================================================================
+   Login Page Styles
+   ==========================================================================*/
+/* ==========================================================================
+   Right Side Layout & Container
+   ========================================================================== */
 .loginFormSide {
   min-height: 100vh;
-
   display: flex;
   align-items: flex-start;
   justify-content: center;
-
   padding: 50px 48px;
-
   background: #f5f0e6;
-
   overflow-y: auto;
   box-sizing: border-box;
 }
-
 .loginContainer {
   width: 100%;
   max-width: 576px;
   margin: auto 0;
 }
-
-
-/* HEADING */
-
+/* Header Titles */
 .heading h2 {
   margin: 0 0 10px;
-
   font-family: Georgia, "Times New Roman", serif;
   font-size: 38px;
   line-height: 1.2;
-
   color: #24170d;
 }
-
 .heading p {
   margin: 0;
-
   font-size: 21px;
   color: #725f4b;
 }
-
-
-/* =========================
-   TABS
-========================= */
-
+/* ==========================================================================
+   Authentication Tabs (Login / Sign Up)
+   ========================================================================== */
 .authTabs {
   width: 100%;
   height: 68px;
-
   display: grid;
   grid-template-columns: 1fr 1fr;
-
   margin-bottom: 52px;
-
   padding: 5px;
-
   border-radius: 18px;
-
   background: #ebe6dc;
 }
-
 .authTabs button {
   border: none;
-
   background: transparent;
-
   border-radius: 13px;
-
   font-size: 20px;
   font-weight: 600;
-
   cursor: pointer;
 }
-
+/* Active & Inactive Tab States */
 .activeTab {
   background: #ffffff !important;
-
   color: #17110d;
-
-  box-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
 }
-
 .inactiveTab {
   color: #755e48;
 }
-
-
-/* =========================
-   FORM
-========================= */
-
+/* ==========================================================================
+   Form Fields & Inputs
+   ========================================================================== */
 .formGroup {
   margin-bottom: 25px;
 }
-
 .formGroup label {
   display: block;
-
   margin-bottom: 8px;
-
   color: #18120e;
-
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.3px;
 }
-
-
-/* PASSWORD LABEL */
-
+/* Password Label Header */
 .passwordLabel {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-
 .passwordLabel label {
   margin-bottom: 8px;
 }
-
-
-/* INPUT */
-
+/* Input Wrapper & Controls */
 .inputWrapper {
   height: 63px;
-
   display: flex;
   align-items: center;
   gap: 13px;
-
   padding: 0 20px;
-
   border: 1px solid #ddd6ca;
   border-radius: 17px;
-
   background: #fbf9f5;
-
   color: #806b54;
-
   transition: 0.2s;
 }
-
 .inputWrapper:focus-within {
   border-color: #ae5638;
-
   box-shadow: 0 0 0 3px rgba(174, 86, 56, 0.1);
 }
-
 .inputWrapper input {
   width: 100%;
-
   border: none;
   outline: none;
-
   background: transparent;
-
   color: #2a2018;
-
   font-size: 19px;
 }
-
 .inputWrapper input::placeholder {
   color: #958d83;
 }
-
-
-/* PASSWORD EYE */
-
+/* Password Visibility Toggle Button */
 .showPassword {
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: none;
   background: transparent;
-
   padding: 0;
-
   color: #806b54;
-
   cursor: pointer;
 }
-
-
-/* =========================
-   LOGIN BUTTON
-========================= */
-
+/* ==========================================================================
+   Submit Button
+   ========================================================================== */
 .loginButton {
   width: 100%;
   height: 66px;
-
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-
   margin-top: 23px;
-
   border: none;
   border-radius: 17px;
-
   background: #b15838;
   color: white;
-
   font-size: 20px;
   font-weight: 600;
-
   cursor: pointer;
-
-  box-shadow:
-    0 4px 8px rgba(90, 40, 20, 0.18);
-
+  box-shadow: 0 4px 8px rgba(90, 40, 20, 0.18);
   transition: 0.2s;
 }
-
 .loginButton:hover {
   background: #9f4d30;
-
   transform: translateY(-1px);
 }
-
 .loginButton:active {
   transform: translateY(0);
 }
-
-
-/* =========================
-   SIGN UP
-========================= */
-
+/* ==========================================================================
+   Footer Sign Up Navigation
+   ========================================================================== */
 .signupText {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-
   margin-top: 48px;
-
   color: #765f4a;
-
   font-size: 17px;
 }
-
 .signupText button {
   border: none;
   background: transparent;
-
   padding: 0;
-
   color: #ae5638;
-
   font-family: Georgia, "Times New Roman", serif;
   font-size: 21px;
   font-weight: 700;
-
   cursor: pointer;
 }
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 950px) {
-  .loginPage {
-    grid-template-columns: 1fr;
-  }
-
-  .loginImageSide {
-    display: none;
-  }
-
-  .loginFormSide {
-    min-height: 100vh;
-    padding: 40px 25px;
-  }
-
-  .loginContainer {
-    max-width: 600px;
-  }
-}
-
-
-@media (max-width: 500px) {
-  .loginFormSide {
-    padding: 30px 18px;
-  }
-
-  .heading {
-    margin-bottom: 30px;
-  }
-
-  .heading h2 {
-    font-size: 32px;
-  }
-
-  .heading p {
-    font-size: 18px;
-  }
-
-  .authTabs {
-    margin-bottom: 35px;
-  }
-
-  .authTabs button {
-    font-size: 17px;
-  }
-
-  .inputWrapper {
-    height: 58px;
-  }
-
-  .loginButton {
-    height: 60px;
-  }
-
-  .signupText {
-    margin-top: 35px;
-  }
-}
+/* ==========================================================================
+   Accessibility & Form Helpers
+   ========================================================================== */
 fieldset {
   border: none;
   padding: 0;
   margin: 0;
 }
-
+/* Screen Reader Only Utility Class */
 .srOnly {
   position: absolute;
   width: 1px;
@@ -343,4 +193,53 @@ fieldset {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+/* Tablet & Smaller Screens */
+@media (max-width: 950px) {
+  .loginPage {
+    grid-template-columns: 1fr;
+  }
+  .loginImageSide {
+    display: none;
+  }
+  .loginFormSide {
+    min-height: 100vh;
+    padding: 40px 25px;
+  }
+  .loginContainer {
+    max-width: 600px;
+  }
+}
+/* Mobile Screens */
+@media (max-width: 500px) {
+  .loginFormSide {
+    padding: 30px 18px;
+  }
+  .heading {
+    margin-bottom: 30px;
+  }
+  .heading h2 {
+    font-size: 32px;
+  }
+  .heading p {
+    font-size: 18px;
+  }
+  .authTabs {
+    margin-bottom: 35px;
+  }
+  .authTabs button {
+    font-size: 17px;
+  }
+  .inputWrapper {
+    height: 58px;
+  }
+  .loginButton {
+    height: 60px;
+  }
+  .signupText {
+    margin-top: 35px;
+  }
 }

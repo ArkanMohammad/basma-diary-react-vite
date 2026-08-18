@@ -5,31 +5,20 @@ function AuthTabs({ active }) {
 
   return (
     <nav className="authTabs">
-
       <button
         type="button"
-        className={
-          active === "login"
-            ? "activeTab"
-            : "inactiveTab"
-        }
+        className={ active === "login"  ? "activeTab"  : "inactiveTab" }
         onClick={() => navigate("/login")}
       >
         Log In
       </button>
-
       <button
         type="button"
-        className={
-          active === "signup"
-            ? "activeTab"
-            : "inactiveTab"
-        }
+        className={ active === "signup" ? "activeTab" : "inactiveTab"}
         onClick={() => navigate("/signup")}
       >
         Sign Up
       </button>
-
     </nav>
   );
 }

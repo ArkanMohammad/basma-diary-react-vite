@@ -1,0 +1,78 @@
+/* ==========================================================================
+    Memory Card Component
+   ========================================================================== */
+.card { 
+  background: #ffffff; 
+  border: 1px solid #e6ddd0; 
+  border-radius: 16px; 
+  overflow: hidden; 
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+/* Card Header Image & Badges */
+.cardImage {
+  height: 220px; 
+  background-size: cover; 
+  background-position: center;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  padding: 12px;
+}
+.moodBadge {
+  display: flex; 
+  align-items: center; 
+  gap: 6px;
+  background: rgba(253, 232, 220, 0.95); 
+  color: #8a4a2b;
+  padding: 6px 12px; 
+  border-radius: 999px; 
+  font-size: 13px; 
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+.publicBadge { 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; 
+  background: rgba(0, 0, 0, 0.5); 
+  color: #fff; 
+  padding: 6px 10px; 
+  border-radius: 999px; 
+  font-size: 12px; 
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+/* Card Content Details */
+.cardBody { 
+  padding: 14px 16px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+}
+.author { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  color: #6b6258; 
+}
+.avatar {
+  display: grid; 
+  place-items: center; 
+  width: 28px; 
+  height: 28px;
+  border-radius: 50%; 
+  background: #d9c6b4; 
+  color: #5c4632;
+  font-size: 13px; 
+  font-weight: 700;
+}
+.cardBody h3 { 
+  font-size: 18px; 
+  color: #3f3a34; 
+  line-height: 1.4; 
+  margin: 0; 
+}

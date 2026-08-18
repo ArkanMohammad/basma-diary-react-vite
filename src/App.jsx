@@ -1,10 +1,8 @@
-import { RouterProvider } from "react-router-dom";
-
-import LoginRouter from "./routers/LoginRouter";
-
 import "./App.css";
+
+/* Main Application Wrapper */
 function App() {
-  return <RouterProvider router={LoginRouter} />;
+  return null;
 }
 
 export default App;
