@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { ArrowRight, Mail } from "lucide-react";
 
+import { db } from "../../services/firebase"; 
+import { collection, query, where, getDocs } from "firebase/firestore";
+
 import AuthTabs from "../../components/Auth/AuthTabs/AuthTabs";
 import AuthFooter from "../../components/Auth/AuthFooter/AuthFooter";
 import InputField from "../../components/common/InputField/InputField";
@@ -16,6 +19,8 @@ function Login() {
     email: "",
     password: "",
   });
+  const [error, setError] = useState("");
+
   /* Check Authentication Status */
   const [alreadyLogged] = useState(() =>
     Boolean(localStorage.getItem("basma_user"))
@@ -29,15 +34,47 @@ function Login() {
     });
   };
   /* Handle Form Submission */
-  const handleSubmit = (e) => {
+  /* Handle Form Submission with Firebase */
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    /* Save User Session & Navigate to Discover Page */
-    localStorage.setItem(
-      "basma_user",
-      JSON.stringify({ email: formData.email || "guest" })
-    );
-    navigate("/discover", { replace: true });
+    setError("");
+
+    try {
+      // search for the user document in the "users" collection based on the provided email
+      const usersRef = collection(db, "users");
+      const q = query(usersRef, where("email", "==", formData.email));
+      const querySnapshot = await getDocs(q);
+
+      // check if the email is registered
+      if (querySnapshot.empty) {
+        setError("This email address is not registered.");
+        return;
+      }
+
+      //get the user document data from the query snapshot
+      const userDoc = querySnapshot.docs[0].data();
+
+      //check if the password matches
+      if (userDoc.password === formData.password) {
+        /* Save User Session & Navigate to Discover Page */
+        localStorage.setItem(
+          "basma_user",
+          JSON.stringify({ 
+           email: userDoc.email,
+            fullName: userDoc.fullName
+          })
+        );
+        navigate("/discover", { replace: true });
+      } else {
+        setError("Incorrect password. Please try again.");
+      }
+
+    } catch (err) {
+      console.error("Firebase Auth Error:", err);
+        setError("Something went wrong. Please try again later.");
+    } 
   };
+
   /* Redirect Active Users directly to Discover */
   if (alreadyLogged) return <Navigate to="/discover" replace />;
 
@@ -53,7 +90,9 @@ function Login() {
       {/* Login Form */}
       <form onSubmit={handleSubmit}>
         <fieldset>
-          <legend className="srOnly">Login Information</legend>
+     {/* display error message if exists in red color and bold font */}
+          {error && <p className="authError" style={{ color: "#e63946", marginBottom: "15px", fontWeight: "600", fontSize: "14px" }}>{error}</p>}
+          
           <InputField
             id="email"
             label="EMAIL"

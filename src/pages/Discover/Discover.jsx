@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../../services/firebase";
+
 import MemoryCard from "../../components/MemoryCard/MemoryCard";
 import "./Discover.css";
 
@@ -18,10 +21,29 @@ function Discover() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [memories, setMemories] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   /* Fetch Initial Memories */
+  //useEffect(() => {
+  //  setMemories(MOCK_MEMORIES);
+  //}, []);
+  /* Fetch Memories from Firebase Firestore */
   useEffect(() => {
-    setMemories(MOCK_MEMORIES);
+    const fetchMemories = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, "memories"));
+        const memoriesData = querySnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setMemories(memoriesData);
+      } catch (error) {
+        console.error("Error fetching memories:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchMemories();
   }, []);
 
   /* Filter Memories by Category and Search Term */
@@ -31,6 +53,10 @@ function Discover() {
     return matchesCategory && matchesSearch;
   });
 
+  if (loading) {
+    return <div>Loading memories...</div>;
+  }
+  
   return (
     <section className="discover">
 
