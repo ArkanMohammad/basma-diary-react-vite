@@ -1,6 +1,8 @@
 import { useEffect, useState} from "react";
 import { Navigate, NavLink, Outlet, useNavigate} from "react-router-dom";
 import { BookOpen, Plus, Search, Star, User, LogOut } from "lucide-react";
+import { signOut } from "firebase/auth";
+import { auth } from "../../../services/firebase";
 
 import "./MainLayout.css";
 
@@ -12,9 +14,14 @@ function MainLayout() {
     setIsLogged(Boolean(localStorage.getItem("basma_user")));
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem("basma_user");
-    navigate("/login", { replace: true });
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      localStorage.removeItem("basma_user");
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
   };
 
   if (isLogged === null) return null;
@@ -63,7 +70,7 @@ function MainLayout() {
           <Star size={21} /><small>Favorites</small>
         </NavLink>
 
-        <NavLink to="/myProfile" 
+        <NavLink to="/my-profile" 
           className={({ isActive }) => "navItem" + (isActive ? " active" : "")}>
           <User size={21} /><small>My Profile</small>
         </NavLink>
