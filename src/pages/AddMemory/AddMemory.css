@@ -167,17 +167,16 @@ input[type="file"]:focus {
   object-fit: cover;
   display: block;
 }
-
 /* ==========================================================================
-   Categories (Buttons Selection)
+   Moods & Categories (Buttons Selection)
    ========================================================================== */
-.categories {
+.moods-chips-container, .categories {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.category{
+.mood-chip, .category{
   padding: 12px 22px;
   border: 2px solid #ddd6ca;
   border-radius: 25px;
@@ -189,13 +188,13 @@ input[type="file"]:focus {
   font-weight: 600;
 }
 
-.category:hover {
+.mood-chip:hover, .category:hover {
   border-color: #ae5638;
   color: #24170d;
   transform: translateY(-2px);
 }
 
-.category.active {
+.mood-chip.active, .category.active {
   background: #b15838;
   color: white;
   border-color: #b15838;
@@ -338,6 +337,12 @@ input[type="file"]:focus {
   background: #b15838;
   height: 100%;
   transition: width 0.2s ease;
+}
+.label-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 @keyframes spin {

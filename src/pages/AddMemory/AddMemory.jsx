@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { db, storage, auth } from "../../services/firebase";
-import { Loader2 } from "lucide-react";
+import { Loader2, Type, Calendar, MapPin, Smile, Tag, BookOpen, Users, Heart, Image as ImageIcon } from "lucide-react";
 import "./AddMemory.css";
 
 const CATEGORIES = ["All", "Family", "Friends", "Travel", "Nature", "Achievement", "Work", "Birthday", "Wedding"];
@@ -18,7 +18,7 @@ function AddMemory() {
 
   const [formData, setFormData] = useState({
     title: "",
-    date: new Date().toISOString().split("T")[0],
+    date: new Date().toLocaleDateString('en-CA'),
     location: "",
     mood: "",
     category:"",
@@ -42,7 +42,12 @@ function AddMemory() {
       setImagePreview(URL.createObjectURL(file));
     }
   };
-
+  const toggleMood = (selectedMood) => {
+    setFormData(prev => ({
+      ...prev,
+      mood: prev.mood === selectedMood ? "" : selectedMood
+    }));
+  };
   const toggleCategory = (selectedCategory) => {
     setFormData(prev => ({
       ...prev,
@@ -61,8 +66,12 @@ function AddMemory() {
       return;
     }
     
-    if (!formData.title || !formData.mood || !formData.whatHappened) {
-      alert("Please fill required fields");
+    // Security check: Ensure EVERY single field has a value before saving
+    if ( !formData.title || !formData.date || !formData.location || 
+      !formData.mood || !formData.category || !formData.whatHappened || 
+      !formData.whoWith || !formData.whySpecial || !imageFile) 
+    {
+      alert("Please fill all fields and upload an image! ⚠️");
       return;
     }
 
@@ -74,8 +83,6 @@ function AddMemory() {
       
       if (imageFile) {
         const imageRef = ref(storage, `memories/${Date.now()}_${imageFile.name}`);
-        
-        // ✅ استخدم uploadBytesResumable بدلاً من uploadBytes للحصول على التقدم
         const uploadTask = uploadBytesResumable(imageRef, imageFile);
         
         await new Promise((resolve, reject) => {
@@ -125,8 +132,6 @@ function AddMemory() {
       <header>
         <h2>✨ Add New Memory</h2>
       </header>
-      
-      {/* ✅ Overlay أثناء التحميل */}
       {loading && (
         <div className="loading-overlay">
           <div className="loading-content">
@@ -153,7 +158,9 @@ function AddMemory() {
         {/* Image Upload Section */}
         <section className="form-section">
           <div className="form-group">
-            <label htmlFor="memory-image">Memory Image</label>
+            <label htmlFor="memory-image">
+              <ImageIcon size={16} /> Memory Image
+            </label>
             <input 
               type="file" 
               id="memory-image" 
@@ -174,19 +181,22 @@ function AddMemory() {
           <fieldset>
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="title">Title *</label>
+                <label htmlFor="title">
+                <Type size={16} /> Title </label>
                 <input 
                   type="text" 
                   id="title" 
                   name="title" 
                   value={formData.title} 
                   onChange={handleChange} 
+                  placeholder="Give your memory a title"
                   required 
                   disabled={loading}
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="date">Date</label>
+                <label htmlFor="date">
+                <Calendar size={16} /> Date</label>
                 <input 
                   type="date" 
                   id="date" 
@@ -199,7 +209,9 @@ function AddMemory() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="location">Location</label>
+              <label htmlFor="location">
+                <MapPin size={16} /> Location
+              </label>
               <input 
                 type="text" 
                 id="location" 
@@ -212,13 +224,24 @@ function AddMemory() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="mood">Mood *</label>
-              <select id="mood" name="mood" value={formData.mood} onChange={handleChange} required disabled={loading}>
-                <option value="">Select mood...</option>
+              <label>
+                <Smile size={16} /> Mood
+              </label>
+              <div className="moods-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '5px' }}>
                 {MOODS.map(mood => (
-                  <option key={mood} value={mood}>{mood}</option>
+                  <button
+                    key={mood}
+                    type="button"
+                    // إذا كان هذا المزاج هو المختار في الـ formData، نمنحه كلاس active للتلوين
+                    className={`mood-chip ${formData.mood === mood ? "active" : ""}`}
+                    onClick={() => toggleMood(mood)}
+                    aria-pressed={formData.mood === mood}
+                    disabled={loading}
+                  >
+                    {mood}
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
           </fieldset>
         </section>
@@ -226,6 +249,9 @@ function AddMemory() {
         {/* Categories Section */}
         <section className="form-section">
           <fieldset>
+            <label>
+              <Tag size={16} /> Category
+            </label>
             <div className="categories">
               {CATEGORIES
               .filter(category => category !== "All")
@@ -249,12 +275,14 @@ function AddMemory() {
         <section className="form-section">
           <fieldset>
             <div className="form-group">
-              <label htmlFor="whatHappened">What Happened? *</label>
+              <label htmlFor="whatHappened">
+              <BookOpen size={16} /> WHAT HAPPENED? *</label>        
               <textarea 
                 id="whatHappened" 
                 name="whatHappened" 
                 value={formData.whatHappened} 
                 onChange={handleChange} 
+                placeholder="Describe what happened during this moment..."
                 rows="3" 
                 required
                 disabled={loading}
@@ -262,24 +290,30 @@ function AddMemory() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="whoWith">Who Was With You?</label>
+              <label htmlFor="whoWith">
+                <Users size={16} /> Who Was With You?
+              </label>
               <textarea 
                 id="whoWith" 
                 name="whoWith" 
                 value={formData.whoWith} 
                 onChange={handleChange} 
+                placeholder="Who shared this moment with you?"
                 rows="2"
                 disabled={loading}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="whySpecial">Why Is This Special?</label>
+              <label htmlFor="whySpecial">
+                <Heart size={16} /> Why Is This Special?
+              </label>
               <textarea 
                 id="whySpecial" 
                 name="whySpecial" 
                 value={formData.whySpecial} 
                 onChange={handleChange} 
+                placeholder="What makes this moment meaningful and special to you?"
                 rows="3"
                 disabled={loading}
               />

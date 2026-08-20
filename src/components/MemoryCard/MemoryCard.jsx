@@ -1,11 +1,13 @@
-import { Globe, Rainbow, Star, Lock, Calendar, MapPin } from "lucide-react";
+import { Globe, Rainbow, Star, Lock, Calendar, MapPin, Trash2, Pencil} from "lucide-react";
 import { db } from "../../services/firebase";
-import { doc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./MemoryCard.css";
 
 /* Memory Card Component */
 function MemoryCard({ memory }) {
+  const navigate = useNavigate();
   const storedUser = JSON.parse(localStorage.getItem("basma_user"));
   const currentUserId = storedUser?.id || "";
 
@@ -18,6 +20,28 @@ function MemoryCard({ memory }) {
       setFavoritesCount(memory.favorites.length);
     }
   }, [memory.favorites, currentUserId]);
+
+  const handleDeleteMemory = async (e) => {
+    e.stopPropagation(); 
+    const memoryId = memory.id || memory.docId; 
+
+    if (!memoryId) {
+      alert("Error: Memory ID is missing. Check your data fetch! ⚠️");
+      return;
+    }
+
+    const confirmDelete = window.confirm("Are you sure you want to delete this memory permanently? 🗑️");
+    if (!confirmDelete) return;
+
+    try {
+      await deleteDoc(doc(db, "memories", memoryId));
+      alert("Memory deleted successfully! ✨");
+      window.location.reload(); 
+    } catch (error) {
+      console.error("Error deleting document:", error);
+      alert("Failed to delete memory.");
+    }
+  };
 
   const handleFavoriteClick = async (e) => {
     e.stopPropagation();
@@ -58,6 +82,7 @@ function MemoryCard({ memory }) {
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
 
+ /* Memory Card Render Section */
   return (
     <article className="card">
       {/* Card Cover Image & Badges */}
@@ -84,44 +109,64 @@ function MemoryCard({ memory }) {
         </div>
         <h3>{memory.title}</h3>
 
-        <div className="memoryMetaRow" style={{ display: "flex", gap: "16px", marginTop: "6px", marginBottom: "6px", color: "#725f4b" }}>
+        <div className="memoryMetaRow">
           {memory.date && (
-            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <span className="metaItem">
               <Calendar size={14} />
-              <small style={{ fontSize: "13px" }}>{formatDate(memory.date)}</small>
+              <small>{formatDate(memory.date)}</small>
             </span>
           )}
           {memory.location && (
-            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <span className="metaItem">
               <MapPin size={14} />
-              <small style={{ fontSize: "13px" }}>{memory.location}</small>
+              <small>{memory.location}</small>
             </span>
           )}
         </div>
 
-        <div className="cardActions" style={{ display: "flex", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid #ddd6ca" }}>
+        {/* Interaction bar configured for privacy controls */}
+        <div className="cardActions">
           <button 
             type="button" 
             onClick={handleFavoriteClick}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              fontFamily: "inherit",
-              fontWeight: "600",
-              color: isFavorite ? "#ae5638" : "#755e48"
-            }}
+            className={`fav-btn ${isFavorite ? 'active' : ''}`}
           >
-            <Star size={18} fill={isFavorite ? "#ae5638" : "none"} color={isFavorite ? "#ae5638" : "#755e48"} />
+            <Star size={18} fill={isFavorite ? "#ae5638" : "none"} />
             <span>{favoritesCount}</span>
           </button>
-        </div>
+            
+          {/* Security check: Controls only visible to the memory author */}
+          {memory.authorId === currentUserId ? (
+            <div className="owner-controls">
+              {/* Edit Button */}
+              <button 
+                type="button" 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/edit-memory/${memory.id || memory.docId}`);
+                }}
+                className="edit-btn"
+                title="Edit"
+              >
+                <Pencil size={18} />
+              </button>
+              
+              {/* Immediate Delete Button */}
+              <button 
+                type="button" 
+                onClick={handleDeleteMemory}
+                className="delete-btn"
+                title="Delete"
+              >
+                <Trash2 size={18} />
+              </button>
+            </div>
+          ) : (
+            <div className="empty-space"></div> /* Visual balance spacing if not the owner */
+          )}
+       </div>
       </div>
     </article>
   );
 }
-
 export default MemoryCard;

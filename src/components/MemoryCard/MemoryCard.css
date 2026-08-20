@@ -76,3 +76,70 @@
   line-height: 1.4; 
   margin: 0; 
 }
+.memoryMetaRow {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  color: #725f4b;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaItem small {
+  font-size: 13px;
+}
+
+.cardActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ddd6ca;
+}
+
+.fav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  color: #755e48;
+}
+
+.fav-btn.active, .fav-btn.active svg {
+  color: #ae5638;
+}
+
+.owner-controls {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.edit-btn, .delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.edit-btn {
+  color: #755e48;
+}
+
+.delete-btn {
+  color: #e63946;
+}
+
+.empty-space {
+  width: 1px;
+}

@@ -60,7 +60,7 @@ function MyProfile() {
   return (
     <section className="profilePage">
       <header className="profilePageHeader">
-        <h2>Profile</h2>
+        <h2>My Profile</h2>
       </header>
 
       <div className="profileInfoCard">

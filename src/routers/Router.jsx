@@ -8,10 +8,11 @@ import SignUp from "../pages/SignUp/SignUp";
 /* Main Application Layout & Pages */
 import MainLayout from "../components/layouts/MainLayout/MainLayout";
 import Discover from "../pages/Discover/Discover";
-// import MyBook from "../pages/MyBook/MyBook";
+import MyBook from "../pages/MyBook/MyBook";
 import Favorites from "../pages/Favorites/Favorites";
 import MyProfile from "../pages/MyProfile/MyProfile";
 import AddMemory from "../pages/AddMemory/AddMemory";
+import EditMemory from "../pages/EditMemory/EditMemory";
 
 /* Application Router Configuration */
 const Router = createBrowserRouter([
@@ -30,10 +31,11 @@ const Router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { path: "/discover", element: <Discover /> },
-      // { path: "/my-book", element: <MyBook /> },
+      { path: "/my-book", element: <MyBook /> },
       { path: "/favorites", element: <Favorites /> },
       { path: "/my-profile", element: <MyProfile /> },
       { path: "/add-memory", element: <AddMemory /> },
+      { path: "/edit-memory/:id", element: <EditMemory /> }
     ],
   },
 

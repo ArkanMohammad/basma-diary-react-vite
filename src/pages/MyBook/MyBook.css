@@ -1,0 +1,120 @@
+.myBookPage {
+  padding: 40px 48px;
+  background: #f5f0e6;
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+}
+
+.myBookTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.myBookHeader h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  color: #24170d;
+  margin: 0 0 4px 0;
+}
+
+.myBookHeader span {
+  font-size: 15px;
+  color: #725f4b;
+}
+
+.newMemoryBtn {
+  background: #b15838;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(90, 40, 20, 0.15);
+  transition: all 0.2s;
+}
+
+.newMemoryBtn:hover {
+  background: #9f4d30;
+  transform: translateY(-1px);
+}
+
+/* حاوية الأزرار العلوية */
+/* Privacy & Category Filters (Chips Style) */
+.privacyChipsRow, .chips {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.privacyChip, .chip { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  gap: 4px; 
+  color: #8a8075; 
+  background-color: transparent;
+  border: 1px solid #e0d7cb;
+  text-decoration: none; 
+  font-size: 13px; 
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.privacyChip:hover, .chip:hover {
+  background-color: #efe9e2;
+  color: #a8502c;
+  border-color: #e0d7cb;
+}
+
+/* Active Filter Item Styles */
+.privacyChip.active, .chip.active {
+  color: #a8502c;
+  font-weight: 700;
+  background-color: rgba(168, 80, 44, 0.12);
+  border-color: transparent;
+}
+
+
+/* توزيع كروت الذكريات المنسق */
+.myMemoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.myBookLoading, .emptyBookState {
+  text-align: center;
+  font-size: 17px;
+  color: #725f4b;
+  padding: 100px 24px;
+}
+
+@media (max-width: 650px) {
+  .myBookPage {
+    padding: 30px 20px;
+  }
+  
+  .myBookTopBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .newMemoryBtn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .myMemoriesGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
