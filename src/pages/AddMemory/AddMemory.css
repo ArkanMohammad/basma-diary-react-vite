@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Add Memory Page
+   ========================================================================== */
+.add-memory-page {
+  padding: 50px 24px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.add-memory-page header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.add-memory-page h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  line-height: 1.2;
+  color: #24170d;
+  margin: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+form.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Containers & Sections */
+.form-section {
+  background: #ebe6dc;
+  padding: 32px;
+  border-radius: 18px;
+  border: 1px solid #ddd6ca;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #24170d;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+/* Form Groups & Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+label {
+  font-weight: 600;
+  font-size: 16px;
+  color: #18120e;
+  letter-spacing: 0.3px;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  padding: 16px 20px;
+  border: 1px solid #ddd6ca;
+  border-radius: 17px;
+  font-size: 17px;
+  font-family: inherit;
+  background: #fbf9f5;
+  color: #2a2018;
+  outline: none;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #ae5638;
+  box-shadow: 0 0 0 3px rgba(174, 86, 56, 0.1);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #958d83;
+}
+
+input[type="file"] {
+  padding: 12px;
+  background: #fbf9f5;
+  border: 1px solid #ddd6ca;
+  border-radius: 17px;
+  color: #725f4b;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+input[type="file"]::file-selector-button {
+  background: #b15838;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: background 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #9f4d30;
+}
+
+/* حالة التركيز للمدخل */
+input[type="file"]:focus {
+  border-color: #ae5638;
+  box-shadow: 0 0 0 3px rgba(174, 86, 56, 0.1);
+}
+
+
+/* Image Preview Block */
+.image-preview {
+  margin-top: 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #ddd6ca;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.image-preview img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Categories (Buttons Selection)
+   ========================================================================== */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.category{
+  padding: 12px 22px;
+  border: 2px solid #ddd6ca;
+  border-radius: 25px;
+  background: #fbf9f5;
+  color: #755e48;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.category:hover {
+  border-color: #ae5638;
+  color: #24170d;
+  transform: translateY(-2px);
+}
+
+.category.active {
+  background: #b15838;
+  color: white;
+  border-color: #b15838;
+  box-shadow: 0 3px 6px rgba(177, 88, 56, 0.2);
+}
+
+/* ==========================================================================
+   Privacy (Radio Group Styles)
+   ========================================================================== */
+.privacy {
+  display: flex;
+  gap: 24px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  color: #755e48;
+  padding: 14px 24px;
+  border: 2px solid #ddd6ca;
+  border-radius: 14px;
+  background: #fbf9f5;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.radio-label:hover {
+  border-color: #ae5638;
+  color: #24170d;
+}
+
+.radio-label input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #b15838;
+  margin: 0;
+}
+
+.radio-label:has(input:checked) {
+  border-color: #b15838;
+  background: #ffffff;
+  color: #24170d;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   Submit Buttons & Actions
+   ========================================================================== */
+.form-actions {
+  margin-top: 16px;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  border-radius: 17px;
+  background: #b15838;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(90, 40, 20, 0.18);
+  transition: 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #9f4d30;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(90, 40, 20, 0.25);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  background: #ddd6ca;
+  color: #958d83;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Loading Overlay
+   ========================================================================== */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(36, 23, 13, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.loading-content {
+  background: #fbf9f5;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  max-width: 320px;
+  width: 100%;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: #b15838;
+  margin: 0 auto 20px auto;
+}
+
+.loading-text {
+  font-size: 18px;
+  color: #24170d;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.progress-bar {
+  background: #ebe6dc;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #b15838;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 650px) {
+  .add-memory-page {
+    padding: 30px 16px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 0;
+  }
+  
+  .privacy {
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .form-section {
+    padding: 20px;
+  }
+
+  .add-memory-page h2 {
+    font-size: 28px;
+  }
+}

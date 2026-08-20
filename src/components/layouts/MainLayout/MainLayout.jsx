@@ -53,7 +53,8 @@ function MainLayout() {
           <BookOpen size={21} /><small>My Book</small>
         </NavLink>
 
-        <button className="addButton" type="button" aria-label="Add memory">
+        <button className="addButton" type="button" aria-label="Add memory"
+        onClick={() => navigate("/add-memory")}>
           <Plus size={26} />
         </button>
 

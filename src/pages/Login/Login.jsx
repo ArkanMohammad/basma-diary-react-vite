@@ -5,6 +5,10 @@ import { ArrowRight, Mail } from "lucide-react";
 import { db } from "../../services/firebase"; 
 import { collection, query, where, getDocs } from "firebase/firestore";
 
+// Firebase Auth - login
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../../services/firebase";
+
 import AuthTabs from "../../components/Auth/AuthTabs/AuthTabs";
 import AuthFooter from "../../components/Auth/AuthFooter/AuthFooter";
 import InputField from "../../components/common/InputField/InputField";
@@ -20,11 +24,11 @@ function Login() {
     password: "",
   });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   /* Check Authentication Status */
-  const [alreadyLogged] = useState(() =>
-    Boolean(localStorage.getItem("basma_user"))
-  );
+  const [alreadyLogged] = useState(() => Boolean(auth.currentUser));
+
   /* Handle Form Inputs Change */
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,13 +37,17 @@ function Login() {
       [name]: value,
     });
   };
-  /* Handle Form Submission */
   /* Handle Form Submission with Firebase */
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
     try {
+            // 1. تسجيل الدخول الآمن في نظام الحماية التابع لـ Firebase Auth أولاً
+      const userCredential = await signInWithEmailAndPassword(auth, formData.email, formData.password);
+      const secureUser = userCredential.user; // يحتوي على الـ uid الآمن والمشفر للمستخدم الحالي
+
       // search for the user document in the "users" collection based on the provided email
       const usersRef = collection(db, "users");
       const q = query(usersRef, where("email", "==", formData.email));
@@ -47,7 +55,8 @@ function Login() {
 
       // check if the email is registered
       if (querySnapshot.empty) {
-        setError("This email address is not registered.");
+        setError("User profile details not found.");
+        setLoading(false);
         return;
       }
 
@@ -55,24 +64,31 @@ function Login() {
       const userDoc = querySnapshot.docs[0].data();
 
       //check if the password matches
-      if (userDoc.password === formData.password) {
+     // if (userDoc.password === formData.password) {
+        /* Save User Session & Navigate to Discover Page */
         /* Save User Session & Navigate to Discover Page */
         localStorage.setItem(
           "basma_user",
           JSON.stringify({ 
-           email: userDoc.email,
+            id: secureUser.uid, // نستخدم الـ uid الحقيقي والآمن كـ authorId
+            email: userDoc.email,
             fullName: userDoc.fullName
           })
         );
+      
         navigate("/discover", { replace: true });
-      } else {
-        setError("Incorrect password. Please try again.");
-      }
 
     } catch (err) {
       console.error("Firebase Auth Error:", err);
+      // التعامل الذكي مع أخطاء تسجيل الدخول
+      if (err.code === "auth/wrong-password" || err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+        setError("Incorrect email or password. Please try again.");
+      } else {
         setError("Something went wrong. Please try again later.");
-    } 
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   /* Redirect Active Users directly to Discover */

@@ -34,12 +34,12 @@
   font-weight: 600;
   backdrop-filter: blur(4px);
 }
-.publicBadge { 
+.publicBadge, .privateBadge { 
   display: flex; 
   align-items: center; 
   gap: 5px; 
-  background: rgba(0, 0, 0, 0.5); 
-  color: #fff; 
+  background: rgba(253, 232, 220, 0.95); 
+  color: #8a4a2b;
   padding: 6px 10px; 
   border-radius: 999px; 
   font-size: 12px; 

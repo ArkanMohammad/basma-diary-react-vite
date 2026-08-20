@@ -7,8 +7,7 @@ import MemoryCard from "../../components/MemoryCard/MemoryCard";
 import "./Discover.css";
 
 /* Categories List for Filtering */
-const CATEGORIES = ["All", "Family", "Friends", "Wedding", "Travel", "Nature", "Achievement"];
-
+const CATEGORIES = ["All", "Family", "Friends", "Travel", "Nature", "Achievement", "Work", "Birthday", "Wedding"];
 /* Mock Data for Memories */
 const MOCK_MEMORIES = [
   { id: 1, title: "My Wedding Day — The Best Night", author: "Arkan Mohammad", mood: "Joyful", category: "Wedding", image: "" },
@@ -48,6 +47,7 @@ function Discover() {
 
   /* Filter Memories by Category and Search Term */
   const filteredMemories = memories.filter((memory) => {
+    const memoryTitle = memory.title || ""; 
     const matchesCategory = activeCategory === "All" || memory.category === activeCategory;
     const matchesSearch = memory.title.toLowerCase().includes(query.toLowerCase());
     return matchesCategory && matchesSearch;

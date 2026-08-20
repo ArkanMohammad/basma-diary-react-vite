@@ -1,0 +1,69 @@
+import { useEffect, useState } from "react";
+import { collection, query, where, getDocs } from "firebase/firestore";
+import { db } from "../../services/firebase";
+import MemoryCard from "../../components/MemoryCard/MemoryCard";
+import "./Favorites.css";
+
+function Favorites() {
+  const [favoriteMemories, setFavoriteMemories] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const storedUser = JSON.parse(localStorage.getItem("basma_user"));
+  const currentUserId = storedUser?.id || "";
+
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      if (!currentUserId) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const memoriesRef = collection(db, "memories");
+        //get all memories where the current user's ID is in the "favorites" array
+        const q = query(memoriesRef, where("favorites", "array-contains", currentUserId));
+        const querySnapshot = await getDocs(q);
+        
+        const fetchedMemories = querySnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        
+        setFavoriteMemories(fetchedMemories);
+      } catch (error) {
+        console.error("Error fetching favorite memories:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFavorites();
+  }, [currentUserId]);
+
+  if (loading) {
+    return <div className="loadingText">Loading your favorites...</div>;
+  }
+
+  return (
+    <section className="favoritesPage">
+      <header className="favoritesHeader">
+        <h2>Favorites</h2>
+        <span>{favoriteMemories.length} saved</span>
+      </header>
+
+      {favoriteMemories.length > 0 ? (
+        <div className="memoriesGrid">
+          {favoriteMemories.map((memory) => (
+            <MemoryCard key={memory.id} memory={memory} />
+          ))}
+        </div>
+      ) : (
+        <div className="emptyState">
+          <p>No saved memories yet. Start exploring and star your favorite ones! ✨</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default Favorites;

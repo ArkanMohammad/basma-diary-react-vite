@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Mail, User } from "lucide-react";
 
-import { db } from "../../services/firebase"; 
-import { collection, query, where, getDocs, addDoc } from "firebase/firestore";
+import { db, auth } from "../../services/firebase"; 
+import { collection, query, where, getDocs, doc, setDoc } from "firebase/firestore";
+
+import { createUserWithEmailAndPassword } from "firebase/auth";
 
 import AuthTabs from "../../components/Auth/AuthTabs/AuthTabs";
 import AuthFooter from "../../components/Auth/AuthFooter/AuthFooter";
@@ -21,6 +23,7 @@ function SignUp() {
     password: "",
   });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   
   /* Handle Form Inputs Change */
   const handleChange = (e) => {
@@ -36,29 +39,45 @@ function SignUp() {
     e.preventDefault();
     console.log("Sign Up Data:", formData);
     setError("");
+    setLoading(true);
     try {
-      //check if the email is already registered
+            // 1. فحص يدوي أولي للتأكد من أن الإيميل غير مستخدم في كولكشن الـ users
       const usersRef = collection(db, "users");
       const q = query(usersRef, where("email", "==", formData.email));
       const querySnapshot = await getDocs(q);
+      
       if (!querySnapshot.empty) {
         setError("This email address is already registered.");
+        setLoading(false);
         return;
       }
+      // 2. إنشاء الحساب في الـ Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password
+      );
+      const secureUser = userCredential.user;// يحتوي على الـ uid الفري
+
       //create a new user document in the users collection
             // if the emain not registered, add the new user to the database
-      const docRef = await addDoc(usersRef, {
+      // 3. إنشاء مستند جديد في كولكشن users بحيث يكون معرف المستند (Doc ID) هو نفسه الـ uid الخاص بالـ Auth
+        // 3. إدخال وحفظ البيانات داخل كولكشن الـ users باستخدام الـ uid كمفتاح للمستند
+
+      await setDoc(doc(db, "users", secureUser.uid), {
         fullName: formData.fullName,
         email: formData.email,
-        password: formData.password,
+        password: formData.password, // يمكنكِ إبقاؤه أو حذفه لأن الـ Auth يحفظه مشفراً تلقائياً
+        createdAt: new Date()
       });
+
       //saved the data user in the local storage
       localStorage.setItem(
         "basma_user",
         JSON.stringify({ 
           email: formData.email, 
           fullName: formData.fullName,
-          id: docRef.id
+          id: secureUser.uid
         })
       );
       //navigate to the discover page
@@ -66,7 +85,16 @@ function SignUp() {
 
     } catch (err) {
       console.error("Firebase SignUp Error:", err);
-      setError("An error occurred during account creation. Please try again.");
+      // التعامل مع أخطاء الـ Auth الشائعة مثل كلمة مرور قصيرة
+      if (err.code === "auth/weak-password") {
+        setError("Password should be at least 6 characters.");
+      } else if (err.code === "auth/email-already-in-use") {
+        setError("This email address is already in use.");
+      } else {
+        setError("An error occurred during account creation. Please try again.");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 

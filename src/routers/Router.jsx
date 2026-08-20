@@ -9,8 +9,9 @@ import SignUp from "../pages/SignUp/SignUp";
 import MainLayout from "../components/layouts/MainLayout/MainLayout";
 import Discover from "../pages/Discover/Discover";
 // import MyBook from "../pages/MyBook/MyBook";
-// import Favorites from "../pages/Favorites/Favorites";
+import Favorites from "../pages/Favorites/Favorites";
 // import Profile from "../pages/MyProfile/MyProfile";
+import AddMemory from "../pages/AddMemory/AddMemory";
 
 /* Application Router Configuration */
 const Router = createBrowserRouter([
@@ -30,8 +31,9 @@ const Router = createBrowserRouter([
     children: [
       { path: "/discover", element: <Discover /> },
       // { path: "/my-book", element: <MyBook /> },
-      // { path: "/favorites", element: <Favorites /> },
+       { path: "/favorites", element: <Favorites /> },
       // { path: "/profile", element: <Profile /> },
+      { path: "/add-memory", element: <AddMemory /> },
     ],
   },
 

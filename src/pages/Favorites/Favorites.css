@@ -1,0 +1,54 @@
+.favoritesPage {
+  padding: 40px 48px;
+  background: #f5f0e6;
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+}
+
+.favoritesHeader {
+  margin-bottom: 32px;
+}
+
+.favoritesHeader h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  color: #24170d;
+  margin: 0 0 4px 0;
+}
+
+.favoritesHeader span {
+  font-size: 15px;
+  color: #725f4b;
+}
+
+.memoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* ترتيب شبكي مرن يتطابق مع الشاشات المتنوعة */
+  gap: 32px;
+}
+
+.loadingText, .emptyState {
+  text-align: center;
+  font-size: 17px;
+  color: #725f4b;
+  padding: 80px 24px;
+  font-family: inherit;
+}
+
+.emptyState p {
+  margin: 0;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .favoritesPage {
+    padding: 30px 20px;
+  }
+  
+  .memoriesGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
