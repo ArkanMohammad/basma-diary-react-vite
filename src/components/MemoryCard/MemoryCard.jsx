@@ -1,8 +1,10 @@
-import { Globe, Rainbow, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen } from "lucide-react";
+import { Globe, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen } from "lucide-react";
 import { db } from "../../services/firebase";
 import { doc, deleteDoc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { MOODS_DATA } from "../../utils/memoriesData";
+
 import "./MemoryCard.css";
 
 /* Memory Card Component */
@@ -78,6 +80,38 @@ function MemoryCard({ memory }) {
       setFavoritesCount(memory.favorites?.length || 0);
     }
   };
+  const handleShareMomentClick = async (e) => {
+    e.stopPropagation();
+
+    if (!currentUserId) {
+      alert("Please log in to share a moment! 🙏");
+      return;
+    }
+
+    const newMomentText = window.prompt("Write a new moment for this memory:");
+    if (!newMomentText || !newMomentText.trim()) return;
+
+    const memoryRef = doc(db, "memories", memory.id);
+
+    // تجهيز كائن المومنت الجديد يحتوي على النص، مع الـ id والاسم الكامل للمستخدم الحالي
+    const momentObject = {
+      text: newMomentText.trim(),
+      userId: currentUserId,
+      userFullName: storedUser?.fullName || "Anonymous User",
+      createdAt: new Date().toISOString() // اختيار اختياري لحفظ وقت إضافة المومنت
+    };
+
+    try {
+      await updateDoc(memoryRef, {
+        moments: arrayUnion(momentObject)
+      });
+      setMomentsCount(prev => prev + 1);
+      alert("Moment shared successfully! ✨");
+    } catch (error) {
+      console.error("Error sharing moment:", error);
+      alert("Failed to share moment.");
+    }
+  };
 
   const isPrivate = memory.privacy === "private";
 
@@ -95,10 +129,23 @@ function MemoryCard({ memory }) {
         className="cardImage" 
         style={{ backgroundImage: `url(${memory.image})` }}
       >
-        <span className="moodBadge">
-          <Rainbow size={15} />
-          {memory.mood}
-        </span>
+        {/** emoji of mood such as in MOOD_DATA */}
+        {(() => {
+          const currentMood = MOODS_DATA.find(m => m.name === memory.mood);
+          return (
+            <span 
+              className="moodBadge" 
+              style={{
+                '--mood-bg': currentMood?.color || "rgba(253, 232, 220, 0.95)",
+                '--mood-text': currentMood?.textColor || "#8a4a2b"
+              }}
+            >
+              <span className="moodCardIcon">{currentMood?.icon || "🤗"}</span>
+              {memory.mood}
+            </span>
+          );
+        })()}
+  
         
         <span className={isPrivate ? "privateBadge" : "publicBadge"}>
           {isPrivate ? <PrivacyLockIcon size={14} /> : <Globe size={14} />}
@@ -128,25 +175,44 @@ function MemoryCard({ memory }) {
             </span>
           )}
         </div>
+        <div className="whatHappened">
+          <span className="whatHappened">
+          <small>
+            {memory.whatHappened && memory.whatHappened.length > 200
+              ? `${memory.whatHappened.substring(0,200)}...`
+              : memory.whatHappened}
+          </small>
+          </span>
+        </div>
 
         {/* Interaction bar configured for privacy controls */}
         <div className="cardActions">
-          <button 
-            type="button" 
-            onClick={handleFavoriteClick}
-            className={`fav-btn ${isFavorite ? 'active' : ''}`}
-          >
-            <Star size={18} fill={isFavorite ? "#ae5638" : "none"} />
-            <span>{favoritesCount}</span>
-          </button>
+          <div className="interactions-wrapper">
+            <button 
+              type="button" 
+              onClick={handleFavoriteClick}
+              className={`fav-btn ${isFavorite ? 'active' : ''}`}
+            >
+              <Star size={18} fill={isFavorite ? "#ae5638" : "none"} />
+              <span>{favoritesCount}</span>
+            </button>
+
+            <button 
+              type="button" 
+              className="moments-btn"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <BookOpen size={18} />
+              <span>{momentsCount} Moments</span>
+            </button>
+          </div>
 
           <button 
             type="button" 
-            className="moments-btn"
-            onClick={(e) => e.stopPropagation()}
+            className="share-moment-btn"
+            onClick={handleShareMomentClick}
           >
-            <BookOpen size={18} />
-            <span>{momentsCount} Moments</span>
+            Share Moment
           </button>
             
           {/* Security check: Controls only visible to the memory author */}
@@ -182,6 +248,6 @@ function MemoryCard({ memory }) {
       </div>
     </article>
   );
-}
+}  
 
 export default MemoryCard;

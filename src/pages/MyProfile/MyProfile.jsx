@@ -34,6 +34,15 @@ function MyProfile() {
         const memoriesSnapshot = await getDocs(memoriesQuery);
         const memoriesCount = memoriesSnapshot.size;
 
+        // ✅ Calculate total moments count dynamically from all user memories
+        let totalMomentsCount = 0;
+        memoriesSnapshot.forEach((doc) => {
+          const memoryData = doc.data();
+          if (memoryData.moments && Array.isArray(memoryData.moments)) {
+            totalMomentsCount += memoryData.moments.length;
+          }
+        });
+
         const favoritesQuery = query(memoriesRef, where("favorites", "array-contains", currentUserId));
         const favoritesSnapshot = await getDocs(favoritesQuery);
         const favoritesCount = favoritesSnapshot.size;
@@ -42,7 +51,10 @@ function MyProfile() {
           ...prev,
           memoriesCount,
           favoritesCount,
+          momentsCount: totalMomentsCount, // ✅ Updates the dynamic moments count
         }));
+
+
       } catch (error) {
         console.error("Error fetching profile stats:", error);
       } finally {
