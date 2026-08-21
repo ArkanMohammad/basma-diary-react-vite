@@ -1,4 +1,4 @@
-import { Globe, Rainbow, Star, Lock, Calendar, MapPin, Trash2, Pencil} from "lucide-react";
+import { Globe, Rainbow, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen } from "lucide-react";
 import { db } from "../../services/firebase";
 import { doc, deleteDoc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 import { useState, useEffect } from "react";
@@ -13,13 +13,18 @@ function MemoryCard({ memory }) {
 
   const [isFavorite, setIsFavorite] = useState(false);
   const [favoritesCount, setFavoritesCount] = useState(0);
+  const [momentsCount, setMomentsCount] = useState(0);
+
 
   useEffect(() => {
     if (memory.favorites) {
       setIsFavorite(memory.favorites.includes(currentUserId));
       setFavoritesCount(memory.favorites.length);
     }
-  }, [memory.favorites, currentUserId]);
+    if (memory.moments) {
+      setMomentsCount(memory.moments.length);
+    }
+  }, [memory.favorites, memory.moments, currentUserId]);
 
   const handleDeleteMemory = async (e) => {
     e.stopPropagation(); 
@@ -96,7 +101,7 @@ function MemoryCard({ memory }) {
         </span>
         
         <span className={isPrivate ? "privateBadge" : "publicBadge"}>
-          {isPrivate ? <Lock size={14} /> : <Globe size={14} />}
+          {isPrivate ? <PrivacyLockIcon size={14} /> : <Globe size={14} />}
           {isPrivate ? "Private" : "Public"}
         </span>
       </div>
@@ -134,6 +139,15 @@ function MemoryCard({ memory }) {
             <Star size={18} fill={isFavorite ? "#ae5638" : "none"} />
             <span>{favoritesCount}</span>
           </button>
+
+          <button 
+            type="button" 
+            className="moments-btn"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <BookOpen size={18} />
+            <span>{momentsCount} Moments</span>
+          </button>
             
           {/* Security check: Controls only visible to the memory author */}
           {memory.authorId === currentUserId ? (
@@ -169,4 +183,5 @@ function MemoryCard({ memory }) {
     </article>
   );
 }
+
 export default MemoryCard;
