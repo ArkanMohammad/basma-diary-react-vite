@@ -70,7 +70,7 @@ function MyProfile() {
         <div className="profileUserMetadata">
           <h3>{userFullName}</h3>
           <span className="userHandleText">{username}</span>
-          <span className="joinedDateText">Joined 2026</span>
+          <span className="basmaUserText">BasmaUser</span>
         </div>
       </div>
 

@@ -170,31 +170,73 @@ input[type="file"]:focus {
 /* ==========================================================================
    Moods & Categories (Buttons Selection)
    ========================================================================== */
-.moods-chips-container, .categories {
+/* ==========================================================================
+   Moods Styles (المودز الدائرية الملونة ديناميكياً)
+   ========================================================================== */
+.moods-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
-.mood-chip, .category{
+.mood-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid #e5e0d8; /* إطار ناعم رمادي/بيج خفيف */
+  border-radius: 50px; /* شكل حبة مستديرة بالكامل */
+  background-color: #ffffff; /* الخلفية الافتراضية بيضاء لكل العناصر قبل الضغط عليها */
+  color: #5d5249; /* لون النص الافتراضي البني الداكن الناعم */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.mood-chip:hover {
+  background-color: #fbf9f5;
+  border-color: #c8beab;
+}
+
+/* الحالة النشطة: تأخذ اللون المخصص لكل مود بناءً على القيم الممررة من الـ JavaScript */
+.mood-chip.active {
+  background-color: var(--mood-active-color) !important;
+  color: var(--mood-text-color) !important;
+  border-color: var(--mood-active-color) !important;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* ظل ناعم للمود النشط */
+}
+
+.mood-icon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.category{
   padding: 12px 22px;
   border: 2px solid #ddd6ca;
   border-radius: 25px;
   background: #fbf9f5;
   color: #755e48;
+  margin-right: 8px;
+  margin-bottom: 8px;
   cursor: pointer;
   transition: all 0.2s;
   font-size: 15px;
   font-weight: 600;
 }
 
-.mood-chip:hover, .category:hover {
+.category:hover {
   border-color: #ae5638;
   color: #24170d;
   transform: translateY(-2px);
 }
 
-.mood-chip.active, .category.active {
+.category.active {
   background: #b15838;
   color: white;
   border-color: #b15838;
@@ -212,7 +254,7 @@ input[type="file"]:focus {
 .radio-label {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   cursor: pointer;
   font-weight: 600;
   font-size: 16px;
@@ -223,6 +265,11 @@ input[type="file"]:focus {
   background: #fbf9f5;
   transition: all 0.2s;
   flex: 1;
+  box-sizing: border-box;
+}
+
+.radio-label input[type="radio"] {
+  display: none;
 }
 
 .radio-label:hover {
@@ -230,18 +277,40 @@ input[type="file"]:focus {
   color: #24170d;
 }
 
-.radio-label input[type="radio"] {
-  width: 20px;
-  height: 20px;
-  accent-color: #b15838;
-  margin: 0;
-}
-
-.radio-label:has(input:checked) {
+.radio-label.active {
   border-color: #b15838;
   background: #ffffff;
   color: #24170d;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.privacy-icon-wrapper {
+  color: #755e48;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.radio-label.active .privacy-icon-wrapper {
+  color: #b15838;
+}
+
+.privacy-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.privacy-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.privacy-desc {
+  font-size: 12px;
+  color: #958d83;
+  font-weight: 400;
 }
 
 /* ==========================================================================
@@ -284,6 +353,10 @@ input[type="file"]:focus {
   color: #958d83;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+.btn-spinner {
+  animation: spin 1s linear infinite;
 }
 
 /* ==========================================================================

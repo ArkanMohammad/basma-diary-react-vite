@@ -3,11 +3,11 @@ import { Search } from "lucide-react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../services/firebase";
 
+import { CATEGORIES } from "../../utils/memoriesData";
 import MemoryCard from "../../components/MemoryCard/MemoryCard";
 import "./Discover.css";
 
 /* Categories List for Filtering */
-const CATEGORIES = ["All", "Family", "Friends", "Travel", "Nature", "Achievement", "Work", "Birthday", "Wedding"];
 /* Mock Data for Memories */
 const MOCK_MEMORIES = [
   { id: 1, title: "My Wedding Day — The Best Night", author: "Arkan Mohammad", mood: "Joyful", category: "Wedding", image: "" },

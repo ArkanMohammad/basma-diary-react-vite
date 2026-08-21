@@ -11,8 +11,7 @@ import Discover from "../pages/Discover/Discover";
 import MyBook from "../pages/MyBook/MyBook";
 import Favorites from "../pages/Favorites/Favorites";
 import MyProfile from "../pages/MyProfile/MyProfile";
-import AddMemory from "../pages/AddMemory/AddMemory";
-import EditMemory from "../pages/EditMemory/EditMemory";
+import AddEditMemory from "../pages/AddEditMemory/AddEditMemory";
 
 /* Application Router Configuration */
 const Router = createBrowserRouter([
@@ -34,8 +33,8 @@ const Router = createBrowserRouter([
       { path: "/my-book", element: <MyBook /> },
       { path: "/favorites", element: <Favorites /> },
       { path: "/my-profile", element: <MyProfile /> },
-      { path: "/add-memory", element: <AddMemory /> },
-      { path: "/edit-memory/:id", element: <EditMemory /> }
+      { path: "/add-memory", element: <AddEditMemory /> },
+      { path: "/edit-memory/:id", element: <AddEditMemory /> }
     ],
   },
 
