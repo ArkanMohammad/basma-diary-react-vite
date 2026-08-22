@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../../services/firebase";
 import { BookOpen, Star, MessageCircle, ChevronRight, User } from "lucide-react";
 import "./MyProfile.css";
@@ -20,49 +20,51 @@ function MyProfile() {
   const userEmail = storedUser?.email || "";
   const username = userEmail ? `@${userEmail.split("@")[0]}` : "@username";
 
-  useEffect(() => {
-    const fetchProfileStats = async () => {
-      if (!currentUserId) {
-        setLoading(false);
-        return;
-      }
+    useEffect(() => {
+    if (!currentUserId) {
+      setLoading(false);
+      return;
+    }
 
-      try {
-        const memoriesRef = collection(db, "memories");
+    const memoriesRef = collection(db, "memories");
 
-        const memoriesQuery = query(memoriesRef, where("authorId", "==", currentUserId));
-        const memoriesSnapshot = await getDocs(memoriesQuery);
-        const memoriesCount = memoriesSnapshot.size;
+    const unsubscribe = onSnapshot(memoriesRef, (querySnapshot) => {
+      let userMemoriesCount = 0;
+      let totalMomentsCount = 0;
+      let favoritesCount = 0;
 
-        // Calculate total moments count dynamically from all user memories
-        let totalMomentsCount = 0;
-        memoriesSnapshot.forEach((doc) => {
-          const memoryData = doc.data();
-          if (memoryData.moments && Array.isArray(memoryData.moments)) {
-            totalMomentsCount += memoryData.moments.length;
-          }
-        });
+      querySnapshot.forEach((doc) => {
+        const memoryData = doc.data();
 
-        const favoritesQuery = query(memoriesRef, where("favorites", "array-contains", currentUserId));
-        const favoritesSnapshot = await getDocs(favoritesQuery);
-        const favoritesCount = favoritesSnapshot.size;
+        // 1. Calculate user's created memories count
+        if (memoryData.authorId === currentUserId) {
+          userMemoriesCount++;
+        }
 
-        setStats((prev) => ({
-          ...prev,
-          memoriesCount,
-          favoritesCount,
-          momentsCount: totalMomentsCount, // Updates the dynamic moments count
-        }));
+        // 2. Scan every single memory in the app to find moments written by you
+        if (memoryData.moments && Array.isArray(memoryData.moments)) {
+          const matchingMoments = memoryData.moments.filter(moment => moment.userId === currentUserId);
+          totalMomentsCount += matchingMoments.length;
+        }
 
+        // 3. Calculate user's favorites count
+        if (memoryData.favorites && Array.isArray(memoryData.favorites) && memoryData.favorites.includes(currentUserId)) {
+          favoritesCount++;
+        }
+      });
 
-      } catch (error) {
-        console.error("Error fetching profile stats:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+      setStats({
+        memoriesCount: userMemoriesCount,
+        favoritesCount: favoritesCount,
+        momentsCount: totalMomentsCount,
+      });
+      setLoading(false);
+    }, (error) => {
+      console.error("Error listening to profile stats updates:", error);
+      setLoading(false);
+    });
 
-    fetchProfileStats();
+    return () => unsubscribe();
   }, [currentUserId]);
 
   if (loading) {

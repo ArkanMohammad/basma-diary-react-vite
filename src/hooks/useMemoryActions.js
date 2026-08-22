@@ -63,6 +63,11 @@ export const addNewMoment = async (memoryId, momentText, imageFile, currentUserI
       likes: []
     };
     await updateDoc(memoryRef, { moments: arrayUnion(momentObject) });
+    const storedUser = JSON.parse(localStorage.getItem("basma_user"));
+    if (storedUser) {
+      storedUser.momentsCount = (storedUser.momentsCount || 0) + 1; 
+      localStorage.setItem("basma_user", JSON.stringify(storedUser));
+    }    
     return momentObject;
   } catch (error) {
     console.error("Error saving new moment:", error);
