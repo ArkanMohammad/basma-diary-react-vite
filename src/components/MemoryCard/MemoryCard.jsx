@@ -1,127 +1,40 @@
-import { Globe, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen } from "lucide-react";
-import { db } from "../../services/firebase";
-import { doc, deleteDoc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { MOODS_DATA } from "../../utils/memoriesData";
-
+import { Globe, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen, X, Send, Image as ImageIcon } from "lucide-react";
+import { MOODS_DATA, getUserInitials } from "../../utils/memoriesData";
+import { useMemoryCardLogic } from "../../hooks/useMemoryCardLogic"; // تأكدي من مسار ملف الـ Hook بدقة
 import "./MemoryCard.css";
 
 /* Memory Card Component */
 function MemoryCard({ memory }) {
-  const navigate = useNavigate();
-  const storedUser = JSON.parse(localStorage.getItem("basma_user"));
-  const currentUserId = storedUser?.id || "";
-
-  const [isFavorite, setIsFavorite] = useState(false);
-  const [favoritesCount, setFavoritesCount] = useState(0);
-  const [momentsCount, setMomentsCount] = useState(0);
-
-
-  useEffect(() => {
-    if (memory.favorites) {
-      setIsFavorite(memory.favorites.includes(currentUserId));
-      setFavoritesCount(memory.favorites.length);
-    }
-    if (memory.moments) {
-      setMomentsCount(memory.moments.length);
-    }
-  }, [memory.favorites, memory.moments, currentUserId]);
-
-  const handleDeleteMemory = async (e) => {
-    e.stopPropagation(); 
-    const memoryId = memory.id || memory.docId; 
-
-    if (!memoryId) {
-      alert("Error: Memory ID is missing. Check your data fetch! ⚠️");
-      return;
-    }
-
-    const confirmDelete = window.confirm("Are you sure you want to delete this memory permanently? 🗑️");
-    if (!confirmDelete) return;
-
-    try {
-      await deleteDoc(doc(db, "memories", memoryId));
-      alert("Memory deleted successfully! ✨");
-      window.location.reload(); 
-    } catch (error) {
-      console.error("Error deleting document:", error);
-      alert("Failed to delete memory.");
-    }
-  };
-
-  const handleFavoriteClick = async (e) => {
-    e.stopPropagation();
-    
-    if (!currentUserId) {
-      alert("Please log in to add to favorites! 🙏");
-      return;
-    }
-
-    const memoryRef = doc(db, "memories", memory.id);
-
-    try {
-      if (isFavorite) {
-        setIsFavorite(false);
-        setFavoritesCount(prev => prev - 1);
-        await updateDoc(memoryRef, {
-          favorites: arrayRemove(currentUserId)
-        });
-      } else {
-        setIsFavorite(true);
-        setFavoritesCount(prev => prev + 1);
-        await updateDoc(memoryRef, {
-          favorites: arrayUnion(currentUserId)
-        });
-      }
-    } catch (error) {
-      console.error("Error updating favorites:", error);
-      setIsFavorite(!isFavorite);
-      setFavoritesCount(memory.favorites?.length || 0);
-    }
-  };
-  const handleShareMomentClick = async (e) => {
-    e.stopPropagation();
-
-    if (!currentUserId) {
-      alert("Please log in to share a moment! 🙏");
-      return;
-    }
-
-    const newMomentText = window.prompt("Write a new moment for this memory:");
-    if (!newMomentText || !newMomentText.trim()) return;
-
-    const memoryRef = doc(db, "memories", memory.id);
-
-    // تجهيز كائن المومنت الجديد يحتوي على النص، مع الـ id والاسم الكامل للمستخدم الحالي
-    const momentObject = {
-      text: newMomentText.trim(),
-      userId: currentUserId,
-      userFullName: storedUser?.fullName || "Anonymous User",
-      createdAt: new Date().toISOString() // اختيار اختياري لحفظ وقت إضافة المومنت
-    };
-
-    try {
-      await updateDoc(memoryRef, {
-        moments: arrayUnion(momentObject)
-      });
-      setMomentsCount(prev => prev + 1);
-      alert("Moment shared successfully! ✨");
-    } catch (error) {
-      console.error("Error sharing moment:", error);
-      alert("Failed to share moment.");
-    }
-  };
+  const {
+    navigate,
+    fileInputRef,
+    currentUserId,
+    currentUserFullName,
+    isFavorite,
+    favoritesCount,
+    momentsCount,
+    isModalOpen,
+    setIsModalOpen,
+    newMomentInput,
+    setNewMomentInput,
+    savingMoment,
+    momentImagePreview,
+    handleDeleteMemory,
+    handleFavoriteClick,
+    handleShareMomentClick,
+    handleMomentImageChange,
+    removeSelectedMomentImage,
+    handleAddMomentSubmit
+  } = useMemoryCardLogic({ memory });
 
   const isPrivate = memory.privacy === "private";
-
   const formatDate = (dateString) => {
     if (!dateString) return "";
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
 
- /* Memory Card Render Section */
+  /* Memory Card Render Section */
   return (
     <article className="card" onClick={() => navigate(`/memory/${memory.id || memory.docId}`)} style={{ cursor: 'pointer' }}>
       {/* Card Cover Image & Badges */}
@@ -156,11 +69,10 @@ function MemoryCard({ memory }) {
       {/* Card Content & Author Details */}
       <div className="cardBody">
         <div className="author">
-          <span className="avatar">{memory.author ? memory.author.charAt(0) : "U"}</span>
+          <span className="avatar">{getUserInitials(memory.author)}</span>
           <small>{memory.author}</small>
         </div>
         <h3>{memory.title}</h3>
-
         <div className="memoryMetaRow">
           {memory.date && (
             <span className="metaItem">
@@ -184,7 +96,7 @@ function MemoryCard({ memory }) {
           </small>
           </span>
         </div>
-
+        {/* Interaction bar configured for privacy controls */}
         {/* Interaction bar configured for privacy controls */}
         <div className="cardActions">
           <div className="interactions-wrapper">
@@ -215,38 +127,97 @@ function MemoryCard({ memory }) {
             Share Moment
           </button>
             
-          {/* Security check: Controls only visible to the memory author */}
-          {memory.authorId === currentUserId ? (
-            <div className="owner-controls">
-              {/* Edit Button */}
-              <button 
-                type="button" 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigate(`/edit-memory/${memory.id || memory.docId}`);
-                }}
-                className="edit-btn"
-                title="Edit"
-              >
-                <Pencil size={18} />
+          <div className="right-controls-column">
+            {memory.authorId === currentUserId ? (
+              <div className="owner-controls">
+                {/* Edit Button */}
+                <button 
+                  type="button" 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(`/edit-memory/${memory.id || memory.docId}`);
+                  }}
+                  className="edit-btn"
+                  title="Edit"
+                >
+                  <Pencil size={18} />
+                </button>
+                
+                {/* Immediate Delete Button */}
+                <button 
+                  type="button" 
+                  onClick={handleDeleteMemory}
+                  className="delete-btn"
+                  title="Delete"
+                >
+                  <Trash2 size={18} />
+                </button>
+              </div>
+            ) : (
+              <div className="empty-space"></div> /* Visual balance spacing if not the owner */
+            )}
+
+            <button 
+              type="button" 
+              className="more-details-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/memory/${memory.id || memory.docId}`);
+              }}
+            >
+              For more details
+            </button>
+          </div>
+       </div>
+</div>
+    {isModalOpen && (
+      <div className="card-moment-modal-overlay" onClick={(e) => e.stopPropagation()}>
+        <div className="card-moment-modal-content">
+          <div className="card-moment-modal-header">
+            <h3>Share My Moment</h3>
+            <button type="button" className="close-modal-btn" onClick={() => setIsModalOpen(false)}>
+              <X size={18} />
+            </button>
+          </div>
+
+          <form onSubmit={handleAddMomentSubmit} className="moment-creation-form">
+            <div className="moment-input-row">
+              <span className="moment-user-avatar-circle">{getUserInitials(currentUserFullName)}</span>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <textarea
+                  value={newMomentInput}
+                  onChange={(e) => setNewMomentInput(e.target.value)}
+                  placeholder="Share a feeling, experience, or personal story inspired by this memory..."
+                  rows="3"
+                  disabled={savingMoment}
+                  required
+                />
+                {momentImagePreview && (
+                  <div className="moment-preview-upload-box" style={{ position: 'relative', width: 'fit-content' }}>
+                    <img src={momentImagePreview} alt="Upload preview" style={{ maxHeight: '100px', borderRadius: '8px', border: '1px solid #e6ddd0' }} />
+                    <button type="button" onClick={removeSelectedMomentImage} style={{ position: 'absolute', top: '-8px', right: '-8px', background: '#e63946', color: '#fff', border: 'none', borderRadius: '50%', width: '18px', height: '20px', display: 'grid', placeItems: 'center', cursor: 'pointer' }}><X size={10} /></button>
+                  </div>
+                )}
+              </div>
+            </div>
+            
+            <input type="file" ref={fileInputRef} accept="image/*" onChange={handleMomentImageChange} style={{ display: 'none' }} />
+
+            <div className="moment-form-actions-row">
+              <button type="button" onClick={() => fileInputRef.current?.click()} className="moment-add-img-btn" disabled={savingMoment}>
+                <ImageIcon size={16} />
+                <span>Add Image</span>
               </button>
-              
-              {/* Immediate Delete Button */}
-              <button 
-                type="button" 
-                onClick={handleDeleteMemory}
-                className="delete-btn"
-                title="Delete"
-              >
-                <Trash2 size={18} />
+              <button type="submit" className="moment-submit-btn" disabled={savingMoment || !newMomentInput.trim()}>
+                <span>{savingMoment ? "Sharing..." : "Share Moment"}</span>
               </button>
             </div>
-          ) : (
-            <div className="empty-space"></div> /* Visual balance spacing if not the owner */
-          )}
-       </div>
+          </form>
+        </div>
       </div>
-    </article>
+    )}
+
+ </article>
   );
 }  
 

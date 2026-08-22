@@ -139,7 +139,6 @@ function AddEditMemory() {
           ...formData,
           image: finalImageUrl
         });
-        alert("Memory updated successfully! ✨");
         navigate("/my-book");
       } else {
         await addDoc(collection(db, "memories"), {
@@ -149,7 +148,6 @@ function AddEditMemory() {
           authorId: currentUser.id,                         
           author: currentUser.fullName,
         });
-        alert("Memory saved successfully! ✨");
         navigate("/Discover");
       }
       

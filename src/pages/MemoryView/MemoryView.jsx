@@ -1,206 +1,51 @@
-import { useState, useEffect, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { doc, getDoc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
-import { db } from "../../services/firebase";
-import { ArrowLeft, Lock as PrivacyLockIcon, Globe as PrivacyGlobeIcon, Calendar, MapPin, Heart, ChevronDown, ChevronUp, MessageSquare, PlusCircle, Image as ImageIcon, X } from "lucide-react";
-import { MOODS_DATA } from "../../utils/memoriesData";
+import { ArrowLeft, Lock as PrivacyLockIcon, Trash2, Pencil, Globe as PrivacyGlobeIcon, Calendar, MapPin, Heart, ChevronDown, ChevronUp, MessageSquare, PlusCircle, Image as ImageIcon, X } from "lucide-react";
+import { MOODS_DATA, getUserInitials } from "../../utils/memoriesData";
+import { useMemoryViewLogic } from "../../hooks/useMemoryViewLogic"; // تأكدي من مسار ملف الـ Hook الجديد
 import "./MemoryView.css";
 
 function MemoryView() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const fileInputRef = useRef(null);
-  const storedUser = JSON.parse(localStorage.getItem("basma_user"));
-  const currentUserId = storedUser?.id || "";
-  const currentUserFullName = storedUser?.fullName || "Anonymous";
-
-  const [loading, setLoading] = useState(true);
-  const [savingMoment, setSavingMoment] = useState(false);
-  const [memory, setMemory] = useState(null);
-  const [isAccordionOpen, setIsAccordionOpen] = useState(true);
-  const [isFavorite, setIsFavorite] = useState(false);
-  const [favoritesCount, setFavoritesCount] = useState(0);
-  const [newMomentInput, setNewMomentInput] = useState("");
-  const [momentImageFile, setMomentImageFile] = useState(null);
-  const [momentImagePreview, setMomentImagePreview] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    const fetchMemory = async () => {
-      try {
-        const docRef = doc(db, "memories", id);
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists() && isMounted) {
-          const data = docSnap.data();
-          setMemory({ id: docSnap.id, ...data });
-          setFavoritesCount(data.favorites?.length || 0);
-          setIsFavorite(data.favorites?.includes(currentUserId) || false);
-        } else if (isMounted) {
-          alert("Memory not found!");
-          navigate("/my-book");
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Error fetching memory details:", error);
-        }
-      } finally {
-        if (isMounted) setLoading(false);
-      }
-    };
-
-    fetchMemory();
-    return () => {
-      isMounted = false;
-    };
-  }, [id, currentUserId, navigate]);
-
-  const handleFavoriteClick = async () => {
-    if (!currentUserId) {
-      alert("Please log in to add to favorites! 🙏");
-      return;
-    }
-    const memoryRef = doc(db, "memories", memory.id);
-    try {
-      if (isFavorite) {
-        setIsFavorite(false);
-        setFavoritesCount(prev => prev - 1);
-        await updateDoc(memoryRef, { favorites: arrayRemove(currentUserId) });
-      } else {
-        setIsFavorite(true);
-        setFavoritesCount(prev => prev + 1);
-        await updateDoc(memoryRef, { favorites: arrayUnion(currentUserId) });
-      }
-    } catch (error) {
-      console.error("Error updating favorites:", error);
-    }
-  };
-
-  const handleMomentImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setMomentImageFile(file);
-      setMomentImagePreview(URL.createObjectURL(file));
-    }
-  };
-
-  const removeSelectedMomentImage = () => {
-    setMomentImageFile(null);
-    setMomentImagePreview(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
-  const handleAddMomentSubmit = async (e) => {
-    e.preventDefault();
-    if (!currentUserId) {
-      alert("Please log in to share a moment! 🙏");
-      return;
-    }
-    if (!newMomentInput.trim()) return;
-
-    setSavingMoment(true);
-    const memoryRef = doc(db, "memories", memory.id);
-
-    try {
-      let momentAttachedImageUrl = "";
-      
-      if (momentImageFile) {
-        momentAttachedImageUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.readAsDataURL(momentImageFile);
-          reader.onload = (event) => {
-            const img = new Image();
-            img.src = event.target.result;
-            img.onload = () => {
-              const canvas = document.createElement("canvas");
-              const MAX_WIDTH = 800;
-              const scaleSize = MAX_WIDTH / img.width;
-              
-              if (img.width > MAX_WIDTH) {
-                canvas.width = MAX_WIDTH;
-                canvas.height = img.height * scaleSize;
-              } else {
-                canvas.width = img.width;
-                canvas.height = img.height;
-              }
-              
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              const dataUrl = canvas.toDataURL("image/jpeg", 0.7); 
-              resolve(dataUrl);
-            };
-            img.onerror = (error) => reject(error);
-          };
-          reader.onerror = (error) => reject(error);
-        });
-      }
-
-      const momentObject = {
-        text: newMomentInput.trim(),
-        userId: currentUserId,
-        userFullName: currentUserFullName,
-        createdAt: new Date().toISOString(),
-        image: momentAttachedImageUrl,
-        likes: []
-      };
-
-      await updateDoc(memoryRef, {
-        moments: arrayUnion(momentObject)
-      });
-      
-      setMemory(prev => ({
-        ...prev,
-        moments: prev.moments ? [...prev.moments, momentObject] : [momentObject]
-      }));
-      
-      setNewMomentInput("");
-      setMomentImageFile(null);
-      setMomentImagePreview(null);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-      alert("Moment shared successfully! ✨");
-    } catch (error) {
-      console.error("Error saving new moment:", error);
-      alert("Failed to share moment.");
-    } finally {
-      setSavingMoment(false);
-    }
-  };
-
-  const handleMomentLike = async (momentIndex) => {
-    if (!currentUserId) {
-      alert("Please log in to like this moment! 🙏");
-      return;
-    }
-    const memoryRef = doc(db, "memories", memory.id);
-    const updatedMoments = [...memory.moments];
-    const targetMoment = updatedMoments[momentIndex];
-
-    if (!targetMoment.likes) targetMoment.likes = [];
-
-    if (targetMoment.likes.includes(currentUserId)) {
-      targetMoment.likes = targetMoment.likes.filter(uid => uid !== currentUserId);
-    } else {
-      targetMoment.likes.push(currentUserId);
-    }
-
-    try {
-      setMemory(prev => ({ ...prev, moments: updatedMoments }));
-      await updateDoc(memoryRef, { moments: updatedMoments });
-    } catch (error) {
-      console.error("Error updating moment likes:", error);
-    }
-  };
+  const {
+    navigate,
+    fileInputRef,
+    editFileInputRef,
+    currentUserId,
+    currentUserFullName,
+    loading,
+    savingMoment,
+    memory,
+    isAccordionOpen,
+    setIsAccordionOpen,
+    isFavorite,
+    favoritesCount,
+    newMomentInput,
+    setNewMomentInput,
+    momentImagePreview,
+    isEditModalOpen,
+    setIsEditModalOpen,
+    editMomentInput,
+    setEditMomentInput,
+    editMomentImagePreview,
+    isDeleteModalOpen,
+    setIsDeleteModalOpen,
+    handleFavoriteClick,
+    handleMomentImageChange,
+    removeSelectedMomentImage,
+    handleAddMomentSubmit,
+    handleMomentLike,
+    handleDeleteMoment,
+    handleConfirmDeleteSubmit,
+    handleOpenEditModal,
+    handleEditMomentImageChange,
+    removeEditMomentImage,
+    handleEditMomentSubmit
+  } = useMemoryViewLogic();
 
   if (loading) return <div className="view-loading">Loading your memory...</div>;
 
   const currentMood = MOODS_DATA.find(m => m.name === memory.mood);
   const isPrivate = memory.privacy === "private";
   const formatDate = (d) => d ? new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
-  const getUserInitials = (name) => {
-    const parts = name.split(" ");
-    if (parts.length >= 2) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
-    return name.substring(0, 2).toUpperCase();
-  };
+
   return (
     <div className="memory-view-page">
       <nav className="view-navbar">
@@ -212,7 +57,7 @@ function MemoryView() {
         {/* top row contains privacy and title*/}
         <div className="hero-top-row">
           <div className="hero-author-badge">
-            <span className="hero-avatar">{memory.author ? memory.author.charAt(0) : "U"}</span>
+            <span className="hero-avatar">{getUserInitials(memory.author)}</span>
             <span className="hero-author-name">{memory.author}</span>
           </div>
 
@@ -317,7 +162,6 @@ function MemoryView() {
                 )}
               </div>
             </div>
-            
             <input 
               type="file" 
               ref={fileInputRef} 
@@ -325,7 +169,6 @@ function MemoryView() {
               onChange={handleMomentImageChange} 
               style={{ display: 'none' }} 
             />
-
             <div className="moment-form-actions-row">
               <button type="button" onClick={() => fileInputRef.current?.click()} className="moment-add-img-btn" disabled={savingMoment}>
                 <ImageIcon size={16} />
@@ -350,23 +193,42 @@ function MemoryView() {
 
               return (
                 <div key={index} className="moment-item-card">
-                  <div className="moment-card-header">
+                               <div className="moment-card-header">
                     <div className="moment-user-info">
-                      <span className="moment-avatar">{authorName.charAt(0)}</span>
+                      <span className="moment-avatar">{getUserInitials(authorName)}</span>
                       <div>
                         <h5>{authorName}</h5>
                         <small>{isMomentObj && moment.createdAt ? new Date(moment.createdAt).toLocaleDateString("en-US") : "Recent"}</small>
                       </div>
                     </div>
+
+                    {isMomentObj && moment.userId === currentUserId && (
+                      <div className="moment-owner-controls" style={{ display: 'flex', gap: '10px' }}>
+                        <button 
+                          type="button" 
+                          onClick={() => handleOpenEditModal(index, momentText, moment.image)} 
+                          className="moment-edit-icon-btn"
+                          style={{ background: 'none', border: 'none', color: '#725f4b', cursor: 'pointer' }}
+                        >
+                          <Pencil size={15} />
+                        </button>
+                        <button 
+                          type="button" 
+                          onClick={() => handleConfirmDeleteSubmit(index)} 
+                          className="moment-delete-icon-btn"
+                          style={{ background: 'none', border: 'none', color: '#e63946', cursor: 'pointer' }}
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    )}
                   </div>
-                  <p className="moment-card-text">{momentText}</p>
-                  
+                  <p className="moment-card-text">{momentText}</p>    
                   {isMomentObj && moment.image && (
                     <div className="moment-attached-image-wrapper" style={{ margin: '12px 0', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e6ddd0', maxWidth: '100%' }}>
                       <img src={moment.image} alt="Attached moment" style={{ width: '100%', maxHeight: '250px', objectFit: 'cover', display: 'block' }} />
                     </div>
                   )}
-
                   <div className="moment-card-actions">
                     <button 
                       onClick={() => handleMomentLike(index)} 
@@ -382,6 +244,51 @@ function MemoryView() {
           </div>
         </section>
       </main>
+            {/* Elegant Edit Moment Popup Modal Container */}
+      {isEditModalOpen && (
+        <div className="card-moment-modal-overlay" onClick={(e) => e.stopPropagation()}>
+          <div className="card-moment-modal-content">
+            <div className="card-moment-modal-header">
+              <h3>Edit My Moment</h3>
+              <button type="button" className="close-modal-btn" onClick={() => setIsEditModalOpen(false)}>
+                <X size={18} />
+              </button>
+            </div>
+            <form onSubmit={handleEditMomentSubmit} className="moment-creation-form">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <textarea
+                  value={editMomentInput}
+                  onChange={(e) => setEditMomentInput(e.target.value)}
+                  rows="4"
+                  required
+                />
+                {editMomentImagePreview && (
+                  <div className="moment-preview-upload-box" style={{ position: 'relative', width: 'fit-content' }}>
+                    <img src={editMomentImagePreview} alt="Upload preview" style={{ maxHeight: '120px', borderRadius: '8px', border: '1px solid #e6ddd0' }} />
+                    <button type="button" onClick={removeEditMomentImage} style={{ position: 'absolute', top: '-8px', right: '-8px', background: '#e63946', color: '#fff', border: 'none', borderRadius: '50%', width: '20px', height: '20px', display: 'grid', placeItems: 'center', cursor: 'pointer' }}><X size={12} /></button>
+                  </div>
+                )}
+              </div>
+              <input 
+                type="file" 
+                ref={editFileInputRef} 
+                accept="image/*" 
+                onChange={handleEditMomentImageChange} 
+                style={{ display: 'none' }} 
+              />
+              <div className="moment-form-actions-row" style={{ marginTop: '12px' }}>
+                <button type="button" onClick={() => editFileInputRef.current?.click()} className="moment-add-img-btn">
+                  <ImageIcon size={16} />
+                  <span>{editMomentImagePreview ? "Change Image" : "Add Image"}</span>
+                </button>
+                <button type="submit" className="moment-submit-btn" style={{ background: '#b15838', color: '#fff' }}>
+                  Save Updates
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

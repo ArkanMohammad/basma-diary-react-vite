@@ -23,3 +23,12 @@ export const MOODS_DATA = [
   { name: "Adventurous", icon: "🏔️", color: "#FDF0ED", textColor: "#B85438" },
   { name: "Sad", icon: "😰", color: "#F0F0F0", textColor: "#666666" }         
 ];
+
+export const getUserInitials = (name) => {
+  if (!name || !name.trim()) return "U";
+  const parts = name.trim().split(/\s+/); 
+  if (parts.length >= 2) {
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+  }
+  return name.substring(0, 2).toUpperCase();
+};
