@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Mail, User } from "lucide-react";
-
 import { db, auth } from "../../services/firebase"; 
 import { collection, query, where, getDocs, doc, setDoc } from "firebase/firestore";
-
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import { useContext } from "react";
+import { AuthContext } from "../../hooks/AuthContext";
 
 import AuthTabs from "../../components/Auth/AuthTabs/AuthTabs";
 import AuthFooter from "../../components/Auth/AuthFooter/AuthFooter";
@@ -16,6 +16,7 @@ import "./SignUp.css";
 /* Sign Up Component */
 function SignUp() {
   const navigate = useNavigate();
+  const { loginUser } = useContext(AuthContext);
   /* Form State */
   const [formData, setFormData] = useState({
     fullName: "",
@@ -67,15 +68,12 @@ function SignUp() {
         createdAt: new Date()
       });
 
-      //saved the data user in the local storage
-      localStorage.setItem(
-        "basma_user",
-        JSON.stringify({ 
-          email: formData.email, 
-          fullName: formData.fullName,
-          id: secureUser.uid
-        })
-      );
+      //saved the data of the user using authContext
+      loginUser({
+        email: formData.email,
+        fullName: formData.fullName,
+        id: secureUser.uid,
+      });
       //navigate to the discover page
       navigate("/discover", { replace: true });
 

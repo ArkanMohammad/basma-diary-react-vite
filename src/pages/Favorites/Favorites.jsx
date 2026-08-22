@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { db } from "../../services/firebase";
 import MemoryCard from "../../components/MemoryCard/MemoryCard";
+import { AuthContext } from "../../hooks/AuthContext"
+
 import "./Favorites.css";
 
 function Favorites() {
   const [favoriteMemories, setFavoriteMemories] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const storedUser = JSON.parse(localStorage.getItem("basma_user"));
-  const currentUserId = storedUser?.id || "";
+  const { currentUserId } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchFavorites = async () => {

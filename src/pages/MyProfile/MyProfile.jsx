@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../../services/firebase";
+import { AuthContext } from "../../hooks/AuthContext"
 import { BookOpen, Star, MessageCircle, ChevronRight, User } from "lucide-react";
 import "./MyProfile.css";
 
@@ -14,20 +15,18 @@ function MyProfile() {
   });
   const [loading, setLoading] = useState(true);
 
-  const storedUser = JSON.parse(localStorage.getItem("basma_user"));
-  const currentUserId = storedUser?.id || "";
-  const userFullName = storedUser?.fullName || "Guest User";
-  const userEmail = storedUser?.email || "";
-  const username = userEmail ? `@${userEmail.split("@")[0]}` : "@username";
+const { currentUserId, currentUserFullName, user } = useContext(AuthContext);
+const userFullName = currentUserFullName;
+const userEmail = user?.email || "";  
+const username = userEmail ? `@${userEmail.split("@")[0]}` : "@username";
 
     useEffect(() => {
     if (!currentUserId) {
-      setLoading(false);
       return;
     }
-
+    setLoading(true);
+    //fetch userProfile
     const memoriesRef = collection(db, "memories");
-
     const unsubscribe = onSnapshot(memoriesRef, (querySnapshot) => {
       let userMemoriesCount = 0;
       let totalMomentsCount = 0;

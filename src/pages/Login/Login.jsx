@@ -8,16 +8,20 @@ import { collection, query, where, getDocs } from "firebase/firestore";
 // Firebase Auth - login
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../services/firebase";
+import { useContext } from "react";
+import { AuthContext } from "../../hooks/AuthContext";
 
 import AuthTabs from "../../components/Auth/AuthTabs/AuthTabs";
 import AuthFooter from "../../components/Auth/AuthFooter/AuthFooter";
 import InputField from "../../components/common/InputField/InputField";
 import PasswordField from "../../components/Auth/PasswordField/PasswordField";
+
 import "./Login.css";
 
 /* Login Component */
 function Login() {
   const navigate = useNavigate();
+  const { loginUser } = useContext(AuthContext);
   /* Form State */
   const [formData, setFormData] = useState({
     email: "",
@@ -61,19 +65,12 @@ function Login() {
 
       //get the user document data from the query snapshot
       const userDoc = querySnapshot.docs[0].data();
-
-      //check if the password matches
-     // if (userDoc.password === formData.password) {
-        /* Save User Session & Navigate to Discover Page */
-        localStorage.setItem(
-          "basma_user",
-          JSON.stringify({ 
-            id: secureUser.uid, 
-            email: userDoc.email,
-            fullName: userDoc.fullName
-          })
-        );
-      
+      /* Save User Session & Navigate to Discover Page */
+      loginUser({
+          id: secureUser.uid,
+          email: userDoc.email,
+          fullName: userDoc.fullName,
+        });
         navigate("/discover", { replace: true });
 
     } catch (err) {

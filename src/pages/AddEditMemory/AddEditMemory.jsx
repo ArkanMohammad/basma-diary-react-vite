@@ -1,16 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { collection, addDoc, doc, getDoc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../../services/firebase";
 import { Loader2, Type, Calendar, MapPin, Smile, Tag, BookOpen, Users, Heart, Image as ImageIcon, Lock as PrivacyLockIcon, Globe as PrivacyGlobeIcon } from "lucide-react";
 import { CATEGORIES, MOODS_DATA } from "../../utils/memoriesData";
+import { AuthContext } from "../../hooks/AuthContext"
 import "./AddEditMemory.css";
 
 function AddEditMemory() {
   const { id } = useParams();
   const navigate = useNavigate();
   const isEditMode = Boolean(id);
-
+  const {currentUserId, currentUserFullName } = useContext(AuthContext);
   const [loading, setLoading] = useState(isEditMode);
   const [saving, setSaving] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
@@ -104,13 +105,11 @@ function AddEditMemory() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const currentUser = JSON.parse(localStorage.getItem("basma_user"));
 
-    if (!currentUser) {
+    if (!currentUserId) {
       alert("You must be logged in to save a memory!");
       return;
     }
-    
     if (!formData.title || !formData.date || !formData.location || 
       !formData.mood || !formData.category || !formData.whatHappened || 
       !formData.whoWith || !formData.whySpecial || (!imageFile && !isEditMode)) 
@@ -118,9 +117,7 @@ function AddEditMemory() {
       alert("Please fill all fields and upload an image! ⚠️");
       return;
     }
-
     setSaving(true);
-    
     try {
       let finalImageUrl = imagePreview;
       
@@ -145,8 +142,8 @@ function AddEditMemory() {
           ...formData,
           image: finalImageUrl,
           createdAt: serverTimestamp(),
-          authorId: currentUser.id,                         
-          author: currentUser.fullName,
+          authorId: currentUserId,                         
+          author: currentUserFullName,
         });
         navigate("/Discover");
       }

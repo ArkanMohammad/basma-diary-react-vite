@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState , useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { db } from "../../services/firebase";
+import { AuthContext } from "../../hooks/AuthContext"
 import MemoryCard from "../../components/MemoryCard/MemoryCard";
 import "./MyBook.css";
 
@@ -11,13 +12,11 @@ function MyBook() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [loading, setLoading] = useState(true);
 
-  const storedUser = JSON.parse(localStorage.getItem("basma_user"));
-  const currentUserId = storedUser?.id || "";
+  const { currentUserId } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchMyMemories = async () => {
       if (!currentUserId) {
-        setLoading(false);
         return;
       }
 

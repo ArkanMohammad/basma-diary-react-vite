@@ -1,32 +1,30 @@
-import { useEffect, useState} from "react";
 import { Navigate, NavLink, Outlet, useNavigate} from "react-router-dom";
 import { BookOpen, Plus, Search, Star, User, LogOut } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../../services/firebase";
-//import AnimatedBackground from "../../AnimatedBackground/AnimatedBackground";
+import { useContext } from "react";
+import { AuthContext } from "../../../hooks/AuthContext";
 
 import "./MainLayout.css";
 
 function MainLayout() {
   const navigate = useNavigate();
-  const [isLogged, setIsLogged] = useState(null);
-
-  useEffect(() => {
-    setIsLogged(Boolean(localStorage.getItem("basma_user")));
-  }, []);
+  const { user, authLoading, logoutUser } = useContext(AuthContext);
 
   const handleLogout = async () => {
-    try {
-      await signOut(auth);
-      localStorage.removeItem("basma_user");
-      navigate("/login", { replace: true });
-    } catch (error) {
-      console.error("Error signing out:", error);
-    }
+  try {
+    await signOut(auth);
+    logoutUser();
+    navigate("/login", { replace: true });
+  } catch (error) {
+    console.error("Error signing out:", error);
+  }
   };
 
-  if (isLogged === null) return null;
-  if (!isLogged) return <Navigate to="/login" replace />;
+  if (authLoading) return null;
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
 
   return (
     <div className="mainLayout">
