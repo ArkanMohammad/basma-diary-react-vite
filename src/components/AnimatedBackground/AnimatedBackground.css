@@ -1,0 +1,69 @@
+.animated-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  overflow: hidden;
+  background-color: #fbf9f5;
+  pointer-events: none;
+}
+
+.fluid-lines-svg {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.stream-line {
+  fill: none;
+  stroke: rgba(135, 135, 135, 0.24); /* لون رمادي فاتح شفاف وناعم جداً */
+  stroke-width: 1.2px; /* سماكة خيطية رقيقة غاية في الأناقة */
+  stroke-linecap: round;
+  transition: all 0.5s ease;
+}
+
+.line-alpha {
+  animation: bubbleWaveMotionOne 28s infinite alternate ease-in-out;
+}
+
+.line-beta {
+  stroke-width: 1px;
+  opacity: 0.65;
+  animation: bubbleWaveMotionTwo 35s infinite alternate ease-in-out;
+}
+
+.line-gamma {
+  stroke-width: 1.5px;
+  opacity: 0.55;
+  animation: bubbleWaveMotionOne 42s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes bubbleWaveMotionOne {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    /* تموج فقاعي جانبي وعمودي ناعم يمنح الخطوط مظهر التمدد والانكماش */
+    transform: translate(45px, -30px) scale(1.05) rotate(1deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes bubbleWaveMotionTwo {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-35px, 25px) scale(0.98);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}

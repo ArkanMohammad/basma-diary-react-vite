@@ -7,7 +7,14 @@
   background-color: #faf8f5;
   overflow: hidden; /* Prevents global page scroll; scrolling is handled by appMain */
 }
-
+.mainLayout, 
+.appMain, 
+.discover-page, 
+.my-book-page, 
+.add-memory-page, 
+.memory-view-page {
+  background: transparent !important;
+}
 /* Header Section */
 .appHeader {
   position: sticky;

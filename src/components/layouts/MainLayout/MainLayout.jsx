@@ -3,6 +3,7 @@ import { Navigate, NavLink, Outlet, useNavigate} from "react-router-dom";
 import { BookOpen, Plus, Search, Star, User, LogOut } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../../services/firebase";
+//import AnimatedBackground from "../../AnimatedBackground/AnimatedBackground";
 
 import "./MainLayout.css";
 
@@ -29,6 +30,7 @@ function MainLayout() {
 
   return (
     <div className="mainLayout">
+     {/* <AnimatedBackground />*/}
       <header className="appHeader">
         <NavLink to="/" className="logo">
           <span className="logoBox"><BookOpen size={20} /></span>
