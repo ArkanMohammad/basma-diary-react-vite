@@ -50,7 +50,8 @@ function Favorites() {
         <h2>Favorites</h2>
         <span>{favoriteMemories.length} saved</span>
       </header>
-
+      <span className="tagline">"The special moments that left the deepest mark on your heart."</span>
+        <br /><br />
       {favoriteMemories.length > 0 ? (
         <div className="memoriesGrid">
           {favoriteMemories.map((memory) => (

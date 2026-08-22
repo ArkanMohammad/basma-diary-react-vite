@@ -6,12 +6,10 @@ body,
   height: 100%;
   margin: 0;
 }
-
 body {
   overflow: hidden;
   font-family: Arial, Helvetica, sans-serif;
 }
-
 /* Login Page Layout Grid */
 .loginPage {
   width: 100%;
@@ -20,7 +18,6 @@ body {
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
 }
-
 /* Left Image Side Section */
 .loginImageSide {
   position: relative;
@@ -28,7 +25,6 @@ body {
   height: 100vh;
   overflow: hidden;
 }
-
 .loginBackgroundImage {
   position: absolute;
   inset: 0;
@@ -37,7 +33,6 @@ body {
   display: block;
   object-fit: cover;
 }
-
 /* Dark Shade on Background Image - making the picture more Darkened */
 .imageShade {
   position: absolute;
@@ -47,7 +42,6 @@ body {
   background: rgba(0, 0, 0, 0.25);
   z-index: 1;
 }
-
 /* Branding & Logo Header */
 .brand {
   position: absolute;
@@ -58,7 +52,6 @@ body {
   gap: 12px;
   z-index: 2;
 }
-
 .brandIcon {
   width: 48px;
   height: 48px;
@@ -69,14 +62,12 @@ body {
   border-radius: 9px;
   color: white;
 }
-
 .brand h1 {
   margin: 0;
   color: white;
   font-size: 24px;
   font-weight: 600;
 }
-
 /* Bottom Quote Section */
 .quote {
   position: absolute;
@@ -85,7 +76,6 @@ body {
   z-index: 2;
   color: white;
 }
-
 .quote h2 {
   margin: 0;
   color: white;
@@ -93,7 +83,6 @@ body {
   line-height: 1.25;
   font-weight: 600;
 }
-
 /* Right Form Side Section */
 .loginFormSide {
   width: 100%;

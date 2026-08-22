@@ -34,7 +34,7 @@ function MyProfile() {
         const memoriesSnapshot = await getDocs(memoriesQuery);
         const memoriesCount = memoriesSnapshot.size;
 
-        // ✅ Calculate total moments count dynamically from all user memories
+        // Calculate total moments count dynamically from all user memories
         let totalMomentsCount = 0;
         memoriesSnapshot.forEach((doc) => {
           const memoryData = doc.data();
@@ -51,7 +51,7 @@ function MyProfile() {
           ...prev,
           memoriesCount,
           favoritesCount,
-          momentsCount: totalMomentsCount, // ✅ Updates the dynamic moments count
+          momentsCount: totalMomentsCount, // Updates the dynamic moments count
         }));
 
 

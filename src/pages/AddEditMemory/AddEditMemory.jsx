@@ -165,6 +165,10 @@ function AddEditMemory() {
       <header>
         <h2>{isEditMode ? "✏️ Edit Your Memory" : "✨ Add New Memory"}</h2>
       </header>
+        <p className="add-memory-subtitle" style={{ color: '#725f4b', fontSize: '14.5px', marginTop: '8px', fontStyle: 'italic', lineHeight: '1.6', fontWeight: '500' }}>
+      "Every beautiful memory becomes even more beautiful when shared with the ones we love...
+      <br></br>Leave your mark now."    </p>
+      <br></br>
       
       {saving && (
         <div className="loading-overlay">

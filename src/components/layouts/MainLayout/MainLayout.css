@@ -28,7 +28,6 @@
   border-bottom: 1px solid #e0d7cb;
   flex-shrink: 0;
 }
-
 .logo { 
   display: flex; 
   align-items: center; 
@@ -37,7 +36,6 @@
   text-decoration: none; 
   font-size: 20px; 
 }
-
 .logoBox { 
   display: grid; 
   place-items: center; 
@@ -47,7 +45,6 @@
   background: #a8502c; 
   color: #fff; 
 }
-
 .logoutButton {
   display: flex;
   align-items: center;
@@ -62,13 +59,11 @@
   cursor: pointer;
   transition: all 0.3s ease;
 }
-
 .logoutButton:hover {
   background-color: #a8502c;
   border-color: #a8502c;
   color: white;
 }
-
 /* Main Content Area (Scrollable) */
 .appMain { 
   flex: 1; 
@@ -78,7 +73,6 @@
   margin-inline: auto; 
   padding: 24px 16px 120px 16px; /* Extra bottom padding so nav doesn't cover content */
 }
-
 /* Bottom Navigation Bar */
 .bottomNav {
   position: fixed;
@@ -96,7 +90,6 @@
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
   padding: 0 8px;
 }
-
 .navItem { 
   flex: 1; 
   display: flex; 
@@ -112,19 +105,16 @@
   border-radius: 10px;
   transition: all 0.2s ease;
 }
-
 /* Active Navigation Item */
 .navItem.active {
   color: #a8502c;
   font-weight: 700;
   background-color: rgba(168, 80, 44, 0.12);
 }
-
 .navItem.active svg {
   stroke-width: 2.5px; 
   filter: drop-shadow(0 2px 4px rgba(168, 80, 44, 0.3));
 }
-
 /* Central Action Button */
 .addButton {
   display: grid;
@@ -142,8 +132,23 @@
   flex-shrink: 0;
   margin: 0 4px;
 }
-
 .addButton:active {
   transform: scale(0.92);
   background: #8f4425;
+}
+.logoTextWrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.logoTextWrapper strong {
+  font-size: 20px;
+  letter-spacing: 0.6px;
+}
+.logo-tagline {
+  color: #a1958d;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.6px;
 }

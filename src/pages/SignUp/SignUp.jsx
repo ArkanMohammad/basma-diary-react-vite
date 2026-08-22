@@ -41,7 +41,7 @@ function SignUp() {
     setError("");
     setLoading(true);
     try {
-            // 1. فحص يدوي أولي للتأكد من أن الإيميل غير مستخدم في كولكشن الـ users
+      //check if the user not registed in our app
       const usersRef = collection(db, "users");
       const q = query(usersRef, where("email", "==", formData.email));
       const querySnapshot = await getDocs(q);
@@ -51,23 +51,19 @@ function SignUp() {
         setLoading(false);
         return;
       }
-      // 2. إنشاء الحساب في الـ Firebase Auth
+      // created new user in Firebase Auth
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         formData.email,
         formData.password
       );
-      const secureUser = userCredential.user;// يحتوي على الـ uid الفري
-
+      const secureUser = userCredential.user;
       //create a new user document in the users collection
-            // if the emain not registered, add the new user to the database
-      // 3. إنشاء مستند جديد في كولكشن users بحيث يكون معرف المستند (Doc ID) هو نفسه الـ uid الخاص بالـ Auth
-        // 3. إدخال وحفظ البيانات داخل كولكشن الـ users باستخدام الـ uid كمفتاح للمستند
-
+    // if the emain not registered, add the new user to the database
       await setDoc(doc(db, "users", secureUser.uid), {
         fullName: formData.fullName,
         email: formData.email,
-        password: formData.password, // يمكنكِ إبقاؤه أو حذفه لأن الـ Auth يحفظه مشفراً تلقائياً
+        password: formData.password,
         createdAt: new Date()
       });
 
@@ -85,7 +81,6 @@ function SignUp() {
 
     } catch (err) {
       console.error("Firebase SignUp Error:", err);
-      // التعامل مع أخطاء الـ Auth الشائعة مثل كلمة مرور قصيرة
       if (err.code === "auth/weak-password") {
         setError("Password should be at least 6 characters.");
       } else if (err.code === "auth/email-already-in-use") {
@@ -97,10 +92,6 @@ function SignUp() {
       setLoading(false);
     }
   };
-
-
-
-
 
   return (
     <article className="loginContainer">

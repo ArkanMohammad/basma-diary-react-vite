@@ -7,14 +7,13 @@ import { CATEGORIES } from "../../utils/memoriesData";
 import MemoryCard from "../../components/MemoryCard/MemoryCard";
 import "./Discover.css";
 
-/* Categories List for Filtering */
 /* Mock Data for Memories */
-const MOCK_MEMORIES = [
-  { id: 1, title: "My Wedding Day — The Best Night", author: "Arkan Mohammad", mood: "Joyful", category: "Wedding", image: "" },
-  { id: 2, title: "Software Engineering Graduation Day", author: "Arkan Mohammad", mood: "Accomplished", category: "Achievement", image: "" },
-  { id: 3, title: "Weekend Picnic in the Woods", author: "Arkan Mohammad", mood: "Relaxed", category: "Nature", image: "" },
-  { id: 4, title: "Friday Family Gathering", author: "Arkan Mohammad", mood: "Loved", category: "Family", image: "" },
-];
+//const MOCK_MEMORIES = [
+//  { id: 1, title: "My Wedding Day — The Best Night", author: "Arkan Mohammad", mood: "Joyful", category: "Wedding", image: "" },
+//  { id: 2, title: "Software Engineering Graduation Day", author: "Arkan Mohammad", mood: "Accomplished", category: "Achievement", image: "" },
+//  { id: 3, title: "Weekend Picnic in the Woods", author: "Arkan Mohammad", mood: "Relaxed", category: "Nature", image: "" },
+//  { id: 4, title: "Friday Family Gathering", author: "Arkan Mohammad", mood: "Loved", category: "Family", image: "" },
+//];
 
 function Discover() {
   const [query, setQuery] = useState("");
@@ -22,11 +21,7 @@ function Discover() {
   const [memories, setMemories] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  /* Fetch Initial Memories */
-  //useEffect(() => {
-  //  setMemories(MOCK_MEMORIES);
-  //}, []);
-  /* Fetch Memories from Firebase Firestore */
+  /* Fetch Initial Memories,Memories from Firebase Firestore */
   useEffect(() => {
     const fetchMemories = async () => {
       try {
@@ -90,6 +85,7 @@ function Discover() {
         <h2>Public Memories</h2>
         <span>{filteredMemories.length} memories</span>
       </div>
+      <span className="tagline">"Beautiful moments are meant to be shared. Explore the footprints left by friends."</span>
 
       {/* Memories Grid List */}
       <div className="grid">

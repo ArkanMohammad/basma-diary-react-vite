@@ -34,7 +34,10 @@ function MainLayout() {
       <header className="appHeader">
         <NavLink to="/" className="logo">
           <span className="logoBox"><BookOpen size={20} /></span>
-          <strong>Basma</strong>
+          <div className="logoTextWrapper">
+            <strong>Basma</strong>
+            <span className="logo-tagline">• Captured moments, lasting emotions.</span>
+          </div>
         </NavLink>
 
         <button 

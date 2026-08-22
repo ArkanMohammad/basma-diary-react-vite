@@ -66,8 +66,7 @@ function MyBook() {
           + New Memory
         </button>
       </div>
-
-      <div className="privacyChipsRow">
+        <div className="privacyChipsRow">
         {["All", "Private", "Public"].map((filter) => (
           <button
             key={filter}
@@ -79,7 +78,8 @@ function MyBook() {
           </button>
         ))}
       </div>
-
+      <span className="tagline">"A beautiful book for your special memories, keeping your moments warm forever."</span>
+        <br /><br />
       {filteredMemories.length > 0 ? (
         <div className="myMemoriesGrid">
           {filteredMemories.map((memory) => (

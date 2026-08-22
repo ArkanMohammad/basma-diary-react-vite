@@ -1,8 +1,7 @@
 /*Custom hook for Memory Actions*/
 import { doc, updateDoc, arrayUnion, arrayRemove, deleteDoc } from "firebase/firestore";
 import { db } from "../services/firebase"; // Double-check this matches your firebase configuration path
-
-// 1. Shared Big Memory Favorite Toggle
+// Shared Big Memory Favorite Toggle
 export const toggleMemoryFavorite = async (memoryId, currentUserId, isFavorite) => {
   if (!currentUserId) {
     alert("Please log in to add to favorites! 🙏");
@@ -22,8 +21,7 @@ export const toggleMemoryFavorite = async (memoryId, currentUserId, isFavorite) 
     return { success: false, error };
   }
 };
-
-// 2. Shared Image Compressor Utility (Prevents Firebase Document Size limits)
+//Shared Image Compressor Utility (Prevents Firebase Document Size limits)
 export const compressMomentImage = async (imageFile) => {
   if (!imageFile) return "";
   return new Promise((resolve, reject) => {
@@ -47,8 +45,7 @@ export const compressMomentImage = async (imageFile) => {
     reader.onerror = (error) => reject(error);
   });
 };
-
-// 3. Shared Add New Moment Handler
+//Shared Add New Moment Handler
 export const addNewMoment = async (memoryId, momentText, imageFile, currentUserId, currentUserFullName) => {
   if (!currentUserId) {
     alert("Please log in to share a moment! 🙏");
@@ -72,8 +69,7 @@ export const addNewMoment = async (memoryId, momentText, imageFile, currentUserI
     return null;
   }
 };
-
-// 4. Shared Moment Like Toggle (The small heart interaction)
+//Shared Moment Like Toggle (The small heart interaction)
 export const toggleMomentLike = async (memoryId, currentMoments, momentIndex, currentUserId) => {
   if (!currentUserId) {
     alert("Please log in to like this moment! 🙏");
@@ -99,8 +95,7 @@ export const toggleMomentLike = async (memoryId, currentMoments, momentIndex, cu
     return null;
   }
 };
-
-// 5. Shared Delete Individual Moment Handler
+//Shared Delete Individual Moment Handler
 export const deleteMomentFromMemory = async (memoryId, currentMoments, momentIndex) => {
   const memoryRef = doc(db, "memories", memoryId);
   const updatedMoments = currentMoments.filter((_, idx) => idx !== momentIndex);
@@ -112,8 +107,7 @@ export const deleteMomentFromMemory = async (memoryId, currentMoments, momentInd
     return null;
   }
 };
-
-// 6. Shared Edit Moment Payload Handler
+//Shared Edit Moment Payload Handler
 export const editMomentInMemory = async (memoryId, currentMoments, momentIndex, newText, newImageFile, currentPreviewUrl) => {
   const memoryRef = doc(db, "memories", memoryId);
   const updatedMoments = [...currentMoments];
@@ -135,8 +129,7 @@ export const editMomentInMemory = async (memoryId, currentMoments, momentIndex, 
     return null;
   }
 };
-
-// 7. Shared Complete Memory Document Deletion Handler
+//Shared Complete Memory Document Deletion Handler
 export const deleteEntireMemory = async (memoryId) => {
   try {
     await deleteDoc(doc(db, "memories", memoryId));

@@ -44,9 +44,8 @@ function Login() {
     setLoading(true);
 
     try {
-            // 1. تسجيل الدخول الآمن في نظام الحماية التابع لـ Firebase Auth أولاً
       const userCredential = await signInWithEmailAndPassword(auth, formData.email, formData.password);
-      const secureUser = userCredential.user; // يحتوي على الـ uid الآمن والمشفر للمستخدم الحالي
+      const secureUser = userCredential.user;
 
       // search for the user document in the "users" collection based on the provided email
       const usersRef = collection(db, "users");
@@ -66,11 +65,10 @@ function Login() {
       //check if the password matches
      // if (userDoc.password === formData.password) {
         /* Save User Session & Navigate to Discover Page */
-        /* Save User Session & Navigate to Discover Page */
         localStorage.setItem(
           "basma_user",
           JSON.stringify({ 
-            id: secureUser.uid, // نستخدم الـ uid الحقيقي والآمن كـ authorId
+            id: secureUser.uid, 
             email: userDoc.email,
             fullName: userDoc.fullName
           })
@@ -80,7 +78,6 @@ function Login() {
 
     } catch (err) {
       console.error("Firebase Auth Error:", err);
-      // التعامل الذكي مع أخطاء تسجيل الدخول
       if (err.code === "auth/wrong-password" || err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
         setError("Incorrect email or password. Please try again.");
       } else {

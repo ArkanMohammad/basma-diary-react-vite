@@ -4,29 +4,24 @@
   min-height: calc(100vh - 80px);
   box-sizing: border-box;
 }
-
 .favoritesHeader {
   margin-bottom: 32px;
 }
-
 .favoritesHeader h2 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 28px;
   color: #24170d;
   margin: 0 0 4px 0;
 }
-
 .favoritesHeader span {
   font-size: 15px;
   color: #725f4b;
 }
-
 .memoriesGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /*Two memory cards per row*/
   gap: 32px;
 }
-
 .loadingText, .emptyState {
   text-align: center;
   font-size: 17px;
@@ -34,19 +29,23 @@
   padding: 80px 24px;
   font-family: inherit;
 }
-
 .emptyState p {
   margin: 0;
   max-width: 400px;
   margin: 0 auto;
   line-height: 1.6;
 }
-
+.tagline {
+  color: #a1958d;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.6px;  
+}
 @media (max-width: 600px) {
   .favoritesPage {
     padding: 30px 20px;
-  }
-  
+  } 
   .memoriesGrid {
     grid-template-columns: 1fr;
     gap: 24px;

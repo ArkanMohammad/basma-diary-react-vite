@@ -95,10 +95,6 @@ fieldset {
   color: #806b54;
   transition: 0.2s;
 }
-.inputWrapper:focus-within {
-  border-color: #ae5638;
-  box-shadow: 0 0 0 3px rgba(174, 86, 56, 0.1);
-}
 .inputWrapper input {
   width: 100%;
   border: none;
@@ -106,9 +102,16 @@ fieldset {
   background: transparent;
   color: #2a2018;
   font-size: 19px;
+  border: none !important;
 }
 .inputWrapper input::placeholder {
   color: #806b54;
+}
+.inputWrapper input:focus,
+.inputWrapper input:active,
+.inputWrapper input:-webkit-autofill {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 /* Password Visibility Toggle Button */
 .showPassword {
