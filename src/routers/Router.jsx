@@ -12,6 +12,7 @@ import MyBook from "../pages/MyBook/MyBook";
 import Favorites from "../pages/Favorites/Favorites";
 import MyProfile from "../pages/MyProfile/MyProfile";
 import AddEditMemory from "../pages/AddEditMemory/AddEditMemory";
+import MemoryView from "../pages/MemoryView/MemoryView"
 
 /* Application Router Configuration */
 const Router = createBrowserRouter([
@@ -34,7 +35,8 @@ const Router = createBrowserRouter([
       { path: "/favorites", element: <Favorites /> },
       { path: "/my-profile", element: <MyProfile /> },
       { path: "/add-memory", element: <AddEditMemory /> },
-      { path: "/edit-memory/:id", element: <AddEditMemory /> }
+      { path: "/edit-memory/:id", element: <AddEditMemory /> },
+      { path: "/memory/:id", element : <MemoryView /> }
     ],
   },
 

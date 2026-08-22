@@ -23,7 +23,7 @@
 
 .memoriesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* ترتيب شبكي مرن يتطابق مع الشاشات المتنوعة */
+  grid-template-columns: repeat(2, 1fr); /*Two memory cards per row*/
   gap: 32px;
 }
 

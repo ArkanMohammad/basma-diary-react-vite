@@ -123,7 +123,7 @@ function MemoryCard({ memory }) {
 
  /* Memory Card Render Section */
   return (
-    <article className="card">
+    <article className="card" onClick={() => navigate(`/memory/${memory.id || memory.docId}`)} style={{ cursor: 'pointer' }}>
       {/* Card Cover Image & Badges */}
       <div 
         className="cardImage" 
