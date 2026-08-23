@@ -38,7 +38,7 @@ export function useMemoryCardLogic({ memory }) {
     }
     const success = await deleteEntireMemory(memoryId);
     if (success) {
-      window.location.reload(); 
+        navigate("/Discover");
     }
   };
 
