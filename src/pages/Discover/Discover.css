@@ -79,3 +79,9 @@
   gap: 24px; 
   width: 100%;
 }
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr; 
+    gap: 16px;
+   }
+  }

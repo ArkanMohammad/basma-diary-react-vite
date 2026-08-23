@@ -42,7 +42,7 @@
   font-style: italic;
   letter-spacing: 0.6px;  
 }
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .favoritesPage {
     padding: 30px 20px;
   } 

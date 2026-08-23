@@ -1,6 +1,6 @@
 import { Globe, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen, X, Send, Image as ImageIcon } from "lucide-react";
 import { MOODS_DATA, getUserInitials } from "../../utils/memoriesData";
-import { useMemoryCardLogic } from "../../hooks/useMemoryCardLogic"; // تأكدي من مسار ملف الـ Hook بدقة
+import { useMemoryCardLogic } from "../../hooks/useMemoryCardLogic"; 
 import "./MemoryCard.css";
 
 /* Memory Card Component */
@@ -38,10 +38,14 @@ function MemoryCard({ memory }) {
   return (
     <article className="card" onClick={() => navigate(`/memory/${memory.id || memory.docId}`)} style={{ cursor: 'pointer' }}>
       {/* Card Cover Image & Badges */}
-      <div 
-        className="cardImage" 
-        style={{ backgroundImage: `url(${memory.image})` }}
-      >
+<div className="cardImageContainer">
+  <img 
+    src={memory.image} 
+    className="cardActualImage" 
+    alt={memory.title || "Memory Image"} 
+  />
+
+
         {/** emoji of mood such as in MOOD_DATA */}
         {(() => {
           const currentMood = MOODS_DATA.find(m => m.name === memory.mood);

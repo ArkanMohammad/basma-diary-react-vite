@@ -1,5 +1,6 @@
 import { Navigate, NavLink, Outlet, useNavigate} from "react-router-dom";
 import { BookOpen, Plus, Search, Star, User, LogOut } from "lucide-react";
+import fingerprint from '../../../assets/fingerprint.svg';
 import { signOut } from "firebase/auth";
 import { auth } from "../../../services/firebase";
 import { useContext } from "react";
@@ -31,7 +32,12 @@ function MainLayout() {
      {/* <AnimatedBackground />*/}
       <header className="appHeader">
         <NavLink to="/" className="logo">
-          <span className="logoBox"><BookOpen size={20} /></span>
+<div className="logo-box">
+   <img src={fingerprint} alt="البصمة" width="90" height="90"/>
+</div>
+
+
+
           <div className="logoTextWrapper">
             <strong>Basma</strong>
             <span className="logo-tagline">• Captured moments, lasting emotions.</span>

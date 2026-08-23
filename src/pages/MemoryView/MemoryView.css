@@ -8,16 +8,26 @@
 .view-hero {
   position: relative;
   width: 100%;
-  height: 520px;
-  background-size: cover;
-  background-position: center;
-  padding: 40px 60px;
+  
+  /* 🎯 تم زيادة الارتفاع الأدنى بشكل كبير لتصبح الصورة عملاقة */
+  height: auto;
+  min-height: 495px; /* يعطي مساحة ضخمة جداً للصورة لتظهر بكبر حجمها */
+  
+  /* يعرض الصورة بأكبر حجم ممكن دون قضم أي بكسل منها */
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center center; /* يضع الصورة الكبيرة في المنتصف تماماً */
+  background-color: #fcfaf7; /* لون خلفية داكن ودافئ يجعل الصورة الكبيرة تبرز بشكل سينمائي */
+  
+  padding: 50px 60px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   color: #ffffff;
 }
+
+
 .view-hero::before {
   content: "";
   position: absolute;

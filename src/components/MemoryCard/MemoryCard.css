@@ -7,21 +7,52 @@
   border-radius: 16px; 
   overflow: hidden; 
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: max-content; 
+  align-self: flex-start;
 }
+
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
 }
-/* Card Header Image & Badges */
-.cardImage {
-  height: 220px; 
-  background-size: cover; 
-  background-position: center;
+
+.cardImageContainer {
+  width: 100%;
+  height: auto;          
+  min-height: 220px;     
+  background-color: #fcfaf7; 
   display: flex; 
-  justify-content: space-between; 
-  align-items: flex-end;
-  padding: 12px;
+  justify-content: center; 
+  align-items: center;
+  overflow: hidden; 
+  position: relative;    
 }
+
+.cardActualImage {
+  width: 100%;
+  height: auto;          
+  display: block;
+  object-fit: contain;   
+}
+
+.cardImageContainer > .moodBadge,
+.cardImageContainer > .publicBadge,
+.cardImageContainer > .privateBadge {
+  position: absolute;
+  bottom: 12px; 
+  z-index: 2;   
+}
+
+.cardImageContainer > .moodBadge {
+  left: 12px;
+}
+
+.cardImageContainer > .publicBadge,
+.cardImageContainer > .privateBadge {
+  right: 12px;
+}
+
+
 .moodBadge {
   display: flex; 
   align-items: center; 

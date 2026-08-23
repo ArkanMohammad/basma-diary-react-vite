@@ -69,7 +69,7 @@
   flex: 1; 
   overflow-y: auto; /* Enables vertical scrolling */
   width: 100%;
-  max-width: 1200px; 
+  max-width: 100%; 
   margin-inline: auto; 
   padding: 24px 16px 120px 16px; /* Extra bottom padding so nav doesn't cover content */
 }
@@ -151,4 +151,15 @@
   font-weight: 400;
   font-style: italic;
   letter-spacing: 0.6px;
+}/* المربع البني الصغير */
+.logo-box {
+  width: 36px;  
+  height: 36px;
+  background-color: #8a4a2b; 
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
 }
