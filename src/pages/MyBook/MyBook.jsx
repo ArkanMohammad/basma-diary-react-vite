@@ -49,7 +49,9 @@ function MyBook() {
   if (loading) {
     return <div className="myBookLoading">Loading your book...</div>;
   }
-
+    const handleLocalDelete = (deletedId) => {
+    setMyMemories(prevMemories => prevMemories.filter(m => (m.id || m.docId) !== deletedId));
+  };
   return (
     <section className="myBookPage">
       <div className="myBookTopBar">
@@ -82,7 +84,11 @@ function MyBook() {
       {filteredMemories.length > 0 ? (
         <div className="myMemoriesGrid">
           {filteredMemories.map((memory) => (
-            <MemoryCard key={memory.id} memory={memory} />
+            <MemoryCard 
+            key={memory.id} 
+            memory={memory}
+            onDeleteSuccess={handleLocalDelete}
+            />
           ))}
         </div>
       ) : (

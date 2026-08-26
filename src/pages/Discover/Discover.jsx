@@ -44,6 +44,14 @@ function Discover() {
     return <div>Loading memories...</div>;
   }
   
+const handleLocalDelete = (deletedId) => {
+  setMemories(prevMemories => 
+    prevMemories.filter(m => {
+      const currentId = m.id || m.docId;
+      return currentId !== deletedId;
+    })
+  );
+};
   return (
     <section className="discover">
 
@@ -82,7 +90,11 @@ function Discover() {
       {/* Memories Grid List */}
       <div className="grid">
         {filteredMemories.map((memory) => (
-          <MemoryCard key={memory.id} memory={memory} />
+          <MemoryCard 
+          key={memory.id} 
+          memory={memory} 
+          onDeleteSuccess={handleLocalDelete}
+          />
         ))}
       </div>
 

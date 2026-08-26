@@ -44,7 +44,9 @@ function Favorites() {
   if (loading) {
     return <div className="loadingText">Loading your favorites...</div>;
   }
-
+    const handleLocalDelete = (deletedId) => {
+    setFavoriteMemories(prevMemories => prevMemories.filter(m => (m.id || m.docId) !== deletedId));
+};
   return (
     <section className="favoritesPage">
       <header className="favoritesHeader">
@@ -56,7 +58,11 @@ function Favorites() {
       {favoriteMemories.length > 0 ? (
         <div className="memoriesGrid">
           {favoriteMemories.map((memory) => (
-            <MemoryCard key={memory.id} memory={memory} />
+            <MemoryCard 
+            key={memory.id} 
+            memory={memory}
+            onDeleteSuccess={handleLocalDelete}
+            />
           ))}
         </div>
       ) : (

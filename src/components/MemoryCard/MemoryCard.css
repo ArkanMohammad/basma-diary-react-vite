@@ -247,12 +247,15 @@
   border: none;
   color: #755e48;
   padding: 2px 0;
+  align-items: right;
   font-size: 11px; 
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
   transition: color 0.2s ease;
   white-space: nowrap;
+  margin-left: auto;
+  align-self: flex-end;    
 }
 .more-details-btn:hover {
   color: #ae5638;

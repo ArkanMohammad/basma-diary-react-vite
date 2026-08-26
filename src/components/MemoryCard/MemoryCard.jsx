@@ -1,11 +1,12 @@
 import { Globe, Star, Lock as PrivacyLockIcon, Calendar, MapPin, Trash2, Pencil, BookOpen, X, Send, Image as ImageIcon } from "lucide-react";
 import { MOODS_DATA, getUserInitials } from "../../utils/memoriesData";
 import { useMemoryCardLogic } from "../../hooks/useMemoryCardLogic"; 
+import { deleteEntireMemory } from "../../hooks/useMemoryActions";
 
 import "./MemoryCard.css";
 
 /* Memory Card Component */
-function MemoryCard({ memory }) {
+function MemoryCard({ memory , onDeleteSuccess}) {
   const {
     navigate,
     fileInputRef,
@@ -20,7 +21,6 @@ function MemoryCard({ memory }) {
     setNewMomentInput,
     savingMoment,
     momentImagePreview,
-    handleDeleteMemory,
     handleFavoriteClick,
     handleShareMomentClick,
     handleMomentImageChange,
@@ -34,7 +34,26 @@ function MemoryCard({ memory }) {
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
-
+const handleDeleteMemory = async (e) => {
+  e.stopPropagation(); 
+  const memoryId = memory.id || memory.docId; 
+  if (!memoryId) {
+    alert("Error: Memory ID is missing. Check your data fetch! ⚠️");
+    return;
+  }
+  
+  const success = await deleteEntireMemory(memoryId);
+  if (success) {
+    if (typeof onDeleteSuccess === 'function') {
+      onDeleteSuccess(memoryId);
+    } else {
+      const cardElement = e.target.closest('.card');
+      if (cardElement) {
+        cardElement.style.display = 'none';
+      }
+  }
+}
+};
   /* Memory Card Render Section */
   return (
     <article className="card" onClick={() => navigate(`/memory/${memory.id || memory.docId}`)} style={{ cursor: 'pointer' }}>
@@ -101,6 +120,16 @@ function MemoryCard({ memory }) {
           </small>
           </span>
         </div>
+            <button 
+              type="button" 
+              className="more-details-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/memory/${memory.id || memory.docId}`);
+              }}
+            >
+              For more details
+            </button>
         {/* Interaction bar configured for privacy controls */}
         {/* Interaction bar configured for privacy controls */}
         <div className="cardActions">
@@ -161,17 +190,6 @@ function MemoryCard({ memory }) {
             ) : (
               <div className="empty-space"></div> /* Visual balance spacing if not the owner */
             )}
-
-            <button 
-              type="button" 
-              className="more-details-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                navigate(`/memory/${memory.id || memory.docId}`);
-              }}
-            >
-              For more details
-            </button>
           </div>
        </div>
 </div>

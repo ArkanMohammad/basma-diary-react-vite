@@ -1,7 +1,7 @@
 /** Custom Hook for MemoryCard */
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { toggleMemoryFavorite, addNewMoment, deleteEntireMemory } from "./useMemoryActions";
+import { toggleMemoryFavorite, addNewMoment } from "./useMemoryActions";
 
 export function useMemoryCardLogic({ memory }) {
   const navigate = useNavigate();
@@ -28,19 +28,6 @@ export function useMemoryCardLogic({ memory }) {
       setMomentsCount(memory.moments.length);
     }
   }, [memory.favorites, memory.moments, currentUserId]);
-
-  const handleDeleteMemory = async (e) => {
-    e.stopPropagation(); 
-    const memoryId = memory.id || memory.docId; 
-    if (!memoryId) {
-      alert("Error: Memory ID is missing. Check your data fetch! ⚠️");
-      return;
-    }
-    const success = await deleteEntireMemory(memoryId);
-    if (success) {
-      navigate(0); 
-    }
-  };
 
   const handleFavoriteClick = async (e) => {
     e.stopPropagation();
@@ -105,7 +92,6 @@ export function useMemoryCardLogic({ memory }) {
     setNewMomentInput,
     savingMoment,
     momentImagePreview,
-    handleDeleteMemory,
     handleFavoriteClick,
     handleShareMomentClick,
     handleMomentImageChange,
