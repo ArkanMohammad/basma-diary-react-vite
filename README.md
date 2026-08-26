@@ -627,13 +627,13 @@ Here are some screenshots from the **Basma** application.
 
 ## 🔐 Login
 
-![Basma Login](./screenshots/login.png)
+![alt text](./screenshots/login.png)
 
 ---
 
 ## 📝 Sign Up
 
-![Basma Sign Up](./screenshots/signup.png)
+![alt text](./screenshots/signup.png)
 
 ---
 
@@ -681,35 +681,10 @@ Here are some screenshots from the **Basma** application.
 
 ## 👤 My Profile
 
-![Basma Profile](./screenshots/profile.png)
-
+![alt text](./screenshots/myprofile.png)
 ---
 
 # 📸 Adding Screenshots
-
-Create a folder in the root of the project:
-
-```text
-screenshots/
-```
-
-Then place your screenshots inside it:
-
-```text
-screenshots/
-├── login.png
-├── signup.png
-├── discover.png
-├── discover-filter.png
-├── my-book.png
-├── my-book-filter.png
-├── favorites.png
-├── memory-view.png
-├── moments.png
-└── profile.png
-```
-
-You can replace the images or filenames whenever you want.
 
 ---
 
@@ -819,18 +794,30 @@ Basma was created with several goals in mind:
 
 # 🔮 Future Improvements
 
-Possible future improvements include:
+Here are the planned features and enhancements for the platform, categorized by their area of impact:
 
-* 🔍 Advanced memory search
-* 📅 Calendar-based memory browsing
-* 🔔 Notifications
-* 👥 Following friends
-* 🌙 Dark mode
-* 📊 Personal memory statistics
-* ☁️ Firebase Storage for optimized image storage
-* 📱 Further mobile optimization
-* 🔐 More advanced Firestore security rules
-* 💬 More advanced Moment interactions
+### 🧠 Core Memory Experience
+* **📅 Memory Timeline:** Browse and jump back to memories from specific periods, phases, or milestones in life.
+* **⏰ Memory Recap ("On This Day"):** Automated reminders that highlight old memories from previous years, helping users relive meaningful moments.
+* **📊 Personal Memory Statistics:** Visual data insights and analytics regarding user memory trends over time.
+
+### 🔍 Search & Discoverability
+* **🔍 Advanced Memory Search:** Enhanced filtering capabilities to search for memories tied to specific people, precise locations, or emotional moods.
+* **📅 Calendar-Based Browsing:** An intuitive calendar view to explore captured moments day by day.
+
+### 👥 Social & Community Features
+* **💡 Shared Human Experiences:** Expanding the platform beyond personal logs into a community space where users share life lessons and experiences for others to learn from.
+* **👥 Following Friends:** Social connectivity features to follow friends and share public memories.
+* **🔔 Smart Notifications:** Real-time alerts for social interactions, recaps, and platform updates.
+
+### 🛡️ Platform Integrity & Security
+* **🛡️ Moments Moderation System:** Hybrid moderation (automated AI filters and human review) to detect harmful or offensive content, ensuring the platform remains a safe, positive space.
+* **🔐 Advanced Security Rules:** Stricter Firestore security configurations to guarantee robust user data privacy.
+
+### ⚙️ Performance & UI/UX Optimizations
+* **🌙 Dark Mode:** Full system support for low-light environments.
+* **📱 Mobile Optimization:** Further UI/UX layout refinements specifically for mobile screens.
+* **☁️ Optimized Cloud Storage:** Integration of Firebase Storage to securely compress and optimize media and image handling.
 
 ---
 
