@@ -7,14 +7,6 @@ import { CATEGORIES } from "../../utils/memoriesData";
 import MemoryCard from "../../components/MemoryCard/MemoryCard";
 import "./Discover.css";
 
-/* Mock Data for Memories */
-//const MOCK_MEMORIES = [
-//  { id: 1, title: "My Wedding Day — The Best Night", author: "Arkan Mohammad", mood: "Joyful", category: "Wedding", image: "" },
-//  { id: 2, title: "Software Engineering Graduation Day", author: "Arkan Mohammad", mood: "Accomplished", category: "Achievement", image: "" },
-//  { id: 3, title: "Weekend Picnic in the Woods", author: "Arkan Mohammad", mood: "Relaxed", category: "Nature", image: "" },
-//  { id: 4, title: "Friday Family Gathering", author: "Arkan Mohammad", mood: "Loved", category: "Family", image: "" },
-//];
-
 function Discover() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");

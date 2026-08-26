@@ -1,5 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { Outlet } from "react-router-dom";
+import fingerprint from '../../../assets/fingerprint.svg';
 
 import memoryImage from "../../../assets/memory.jpg";
 import "./AuthLayout.css";
@@ -16,7 +17,7 @@ function AuthLayout() {
         <span className="imageShade"></span>
         <header className="brand">
           <span className="brandIcon">
-            <BookOpen size={25} />
+           <img src={fingerprint} alt="البصمة" width="120" height="120"/>
           </span>
           <h1>Basma</h1>
         </header>

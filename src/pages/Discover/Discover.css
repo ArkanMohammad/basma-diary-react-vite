@@ -75,9 +75,10 @@
 /* Responsive Grid Layout */
 .grid { 
   display: grid; 
-  grid-template-columns: repeat(2, 1fr); /*Two memory cards per row*/
+  grid-template-columns: repeat(3, 1fr); /*Two memory cards per row*/
   gap: 24px; 
   width: 100%;
+  align-items: stretch; 
 }
 @media (max-width: 650px) {
   .grid {

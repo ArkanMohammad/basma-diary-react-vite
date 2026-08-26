@@ -1,23 +1,20 @@
 .profilePage {
   padding: 40px 48px;
-  background: #f5f0e6;
+  background: #faf8f5;
   min-height: calc(100vh - 80px);
   box-sizing: border-box;
   max-width: 900px;
   margin: 0 auto;
 }
-
 .profilePageHeader {
   margin-bottom: 24px;
 }
-
 .profilePageHeader h2 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 28px;
   color: #24170d;
   margin: 0;
 }
-
 .profileInfoCard {
   background: #fbf9f5;
   border: 1px solid #ddd6ca;
@@ -28,7 +25,6 @@
   gap: 20px;
   margin-bottom: 24px;
 }
-
 .profileAvatarContainer {
   width: 72px;
   height: 72px;
@@ -40,38 +36,32 @@
   color: #725f4b;
   overflow: hidden;
 }
-
 .profileUserMetadata {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-
 .profileUserMetadata h3 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
   color: #24170d;
   margin: 0;
 }
-
 .userHandleText {
   font-size: 15px;
   color: #725f4b;
 }
-
 .basmaUserText {
   font-size: 13px;
   color: #958d83;
   margin-top: 2px;
 }
-
 .profileStatsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-bottom: 32px;
 }
-
 .statBoxCard {
   background: #fbf9f5;
   border: 1px solid #ddd6ca;
@@ -83,12 +73,10 @@
   justify-content: center;
   text-align: center;
 }
-
 .statBoxIcon {
   color: #725f4b;
   margin-bottom: 6px;
 }
-
 .statValueNumber {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 28px;
@@ -96,13 +84,11 @@
   color: #24170d;
   line-height: 1.2;
 }
-
 .statLabelLabel {
   font-size: 13px;
   color: #958d83;
   margin-top: 4px;
 }
-
 .profileNavigationList {
   background: #fbf9f5;
   border: 1px solid #ddd6ca;
@@ -111,7 +97,6 @@
   display: flex;
   flex-direction: column;
 }
-
 .navListItemBtn {
   background: transparent;
   border: none;
@@ -124,15 +109,12 @@
   cursor: pointer;
   transition: background 0.2s;
 }
-
 .navListItemBtn:last-child {
   border-bottom: none;
 }
-
 .navListItemBtn:hover {
   background: #f1ede2;
 }
-
 .navListLeftSection {
   display: flex;
   align-items: center;
@@ -141,23 +123,19 @@
   font-size: 16px;
   font-weight: 500;
 }
-
 .navListArrowIcon {
   color: #958d83;
 }
-
 .profileLoading {
   text-align: center;
   font-size: 17px;
   color: #725f4b;
   padding: 100px 24px;
 }
-
 @media (max-width: 650px) {
   .profilePage {
     padding: 30px 20px;
-  }
-  
+  } 
   .profileStatsGrid {
     grid-template-columns: 1fr;
     gap: 12px;

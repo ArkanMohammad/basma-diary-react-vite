@@ -7,27 +7,21 @@
 }
 .view-hero {
   position: relative;
-  width: 100%;
-  
-  /* 🎯 تم زيادة الارتفاع الأدنى بشكل كبير لتصبح الصورة عملاقة */
+  width: 60%;
   height: auto;
-  min-height: 495px; /* يعطي مساحة ضخمة جداً للصورة لتظهر بكبر حجمها */
-  
-  /* يعرض الصورة بأكبر حجم ممكن دون قضم أي بكسل منها */
+  min-height: 420px; 
   background-size: contain; 
   background-repeat: no-repeat;
-  background-position: center center; /* يضع الصورة الكبيرة في المنتصف تماماً */
-  background-color: #fcfaf7; /* لون خلفية داكن ودافئ يجعل الصورة الكبيرة تبرز بشكل سينمائي */
-  
+  background-position: center center;
+  background-color: #fcfaf7;
   padding: 50px 60px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   color: #ffffff;
+  margin: 0 auto; 
 }
-
-
 .view-hero::before {
   content: "";
   position: absolute;
@@ -42,6 +36,7 @@
   box-sizing: border-box;
   position: relative;
   z-index: 2;
+  margin-top: -20px;
 }
 .hero-author-badge {
   display: flex;
@@ -142,6 +137,9 @@
 .hero-author-badge, .hero-badges-row, .hero-text-content {
   position: relative;
   z-index: 2;
+}
+.hero-text-content{
+  margin-bottom: -35px;
 }
 .hero-author-badge {
   display: flex;

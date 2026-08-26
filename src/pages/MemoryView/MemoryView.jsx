@@ -54,7 +54,7 @@ function MemoryView() {
       </nav>
 
       <header className="view-hero" style={{ backgroundImage: `url(${memory.image})` }}>
-        {/* top row contains privacy and title*/}
+        {/* top row contains privacy and author*/}
         <div className="hero-top-row">
           <div className="hero-author-badge">
             <span className="hero-avatar">{getUserInitials(memory.author)}</span>
@@ -76,7 +76,6 @@ function MemoryView() {
         </div>
 
         <div className="hero-text-content">
-          <h1>{memory.title}</h1>
           <div className="hero-meta">
             {memory.date && <span><Calendar size={14} /> {formatDate(memory.date)}</span>}
             {memory.location && <span><MapPin size={14} /> {memory.location}</span>}

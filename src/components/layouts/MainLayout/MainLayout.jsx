@@ -33,7 +33,7 @@ function MainLayout() {
       <header className="appHeader">
         <NavLink to="/" className="logo">
 <div className="logo-box">
-   <img src={fingerprint} alt="البصمة" width="90" height="90"/>
+   <img src={fingerprint} alt="البصمة" width="100" height="100"/>
 </div>
 
 

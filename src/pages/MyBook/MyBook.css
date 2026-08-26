@@ -1,6 +1,6 @@
 .myBookPage {
   padding: 40px 48px;
-  background: #f5f0e6;
+  background: #faf8f5;
   min-height: calc(100vh - 80px);
   box-sizing: border-box;
 }
@@ -73,7 +73,7 @@
 }
 .myMemoriesGrid {
   display: grid;
-  grid-template-columns: repeat(1, 1fr); /*Two memory cards per row*/
+  grid-template-columns: repeat(2, 1fr); /*Two memory cards per row*/
   gap: 32px;
 }
 .myBookLoading, .emptyBookState {
